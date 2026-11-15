@@ -26,6 +26,8 @@ class Hospital extends Model
         'location_url',
         'specialties',
         'services',
+        'latitude',
+        'longitude',
     ];
 
     protected function casts(): array
@@ -34,6 +36,8 @@ class Hospital extends Model
             'establishment_year' => 'integer',
             'specialties' => 'array',
             'services' => 'array',
+            'latitude' => 'float',
+            'longitude' => 'float',
         ];
     }
 

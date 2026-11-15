@@ -267,6 +267,8 @@ class HospitalController extends Controller
                 'max:'.now()->year,
             ],
             'location_url' => ['sometimes', 'nullable', 'url', 'max:2048'],
+            'latitude' => ['sometimes', 'nullable', 'numeric', 'between:-90,90', 'required_with:longitude'],
+            'longitude' => ['sometimes', 'nullable', 'numeric', 'between:-180,180', 'required_with:latitude'],
             'specialties' => ['sometimes', 'nullable', 'array', 'max:20'],
             'specialties.*' => ['string', 'max:100'],
             'services' => ['sometimes', 'nullable', 'array', 'max:30'],
@@ -287,6 +289,8 @@ class HospitalController extends Controller
             'working_hours',
             'establishment_year',
             'location_url',
+            'latitude',
+            'longitude',
             'specialties',
             'services',
         ]));
@@ -334,6 +338,8 @@ class HospitalController extends Controller
             'working_hours',
             'establishment_year',
             'location_url',
+            'latitude',
+            'longitude',
             'specialties',
             'services',
         ];

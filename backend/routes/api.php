@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\HospitalWorkspaceController;
 use App\Http\Controllers\Api\IncubatorUnitController;
 use App\Http\Controllers\Api\MedicalServiceController;
 use App\Http\Controllers\Api\PasswordController;
+use App\Http\Controllers\Api\PublicHospitalController;
 use App\Http\Controllers\Api\UserAccountStatusController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,10 @@ Route::post('/reset-password', [PasswordController::class, 'reset'])->middleware
 Route::post('/hospitals', [HospitalController::class, 'register'])->middleware('throttle:login');
 Route::post('/staff-invitations/accept', [HospitalStaffController::class, 'acceptInvitation'])
     ->middleware('throttle:login');
+
+// Public, read-only data for the mobile app (approved hospitals only).
+Route::get('/public/hospitals', [PublicHospitalController::class, 'index'])
+    ->middleware('throttle:60,1');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [AuthController::class, 'user']);

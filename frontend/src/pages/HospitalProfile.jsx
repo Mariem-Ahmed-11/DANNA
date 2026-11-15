@@ -18,6 +18,8 @@ const emptyProfile = {
   working_hours: '',
   establishment_year: '',
   location_url: '',
+  latitude: '',
+  longitude: '',
   specialties: '',
   services: '',
 }
@@ -40,6 +42,8 @@ function toForm(profile) {
     ...emptyProfile,
     ...profile,
     establishment_year: profile.establishment_year ? String(profile.establishment_year) : '',
+    latitude: profile.latitude !== null && profile.latitude !== undefined ? String(profile.latitude) : '',
+    longitude: profile.longitude !== null && profile.longitude !== undefined ? String(profile.longitude) : '',
     specialties: Array.isArray(profile.specialties) ? profile.specialties.join(', ') : '',
     services: Array.isArray(profile.services) ? profile.services.join(', ') : '',
   }
@@ -68,6 +72,8 @@ function HospitalProfile({ rejectedRegistration = false }) {
   const [previewUrl, setPreviewUrl] = useState('')
   const [isResubmitting, setIsResubmitting] = useState(false)
   const [resubmitted, setResubmitted] = useState(false)
+  const [isLocating, setIsLocating] = useState(false)
+  const [locationMessage, setLocationMessage] = useState('')
   const previewRef = useRef('')
 
   useEffect(() => () => {
@@ -126,12 +132,71 @@ function HospitalProfile({ rejectedRegistration = false }) {
     setRemoveLogo(false)
     setFieldErrors({})
     setError('')
+    setLocationMessage('')
     setIsEditing(false)
+  }
+
+  function useCurrentLocation() {
+    setError('')
+    setSuccess('')
+    setLocationMessage('')
+
+    if (!navigator.geolocation) {
+      setLocationMessage('This browser does not support location. Please enter the coordinates manually.')
+      return
+    }
+
+    setIsLocating(true)
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const latitude = position.coords.latitude.toFixed(7)
+        const longitude = position.coords.longitude.toFixed(7)
+        setForm((current) => ({ ...current, latitude, longitude }))
+        setFieldErrors((current) => ({ ...current, latitude: '', longitude: '' }))
+        setLocationMessage('Location detected. Check the numbers, then press Save profile.')
+        setIsLocating(false)
+      },
+      (geoError) => {
+        setLocationMessage(
+          geoError.code === 1
+            ? 'Location permission was denied. Allow location access in the browser, or enter the coordinates manually.'
+            : 'Your location could not be detected. Please try again or enter the coordinates manually.'
+        )
+        setIsLocating(false)
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    )
   }
 
   async function submitProfile(event) {
     event.preventDefault()
     if (isSaving) return
+
+    const latitudeText = String(form.latitude ?? '').trim()
+    const longitudeText = String(form.longitude ?? '').trim()
+    const coordinateErrors = {}
+
+    if ((latitudeText === '') !== (longitudeText === '')) {
+      const message = 'Enter both latitude and longitude, or leave both empty.'
+      coordinateErrors.latitude = message
+      coordinateErrors.longitude = message
+    } else if (latitudeText !== '') {
+      const latitudeNumber = Number(latitudeText)
+      const longitudeNumber = Number(longitudeText)
+      if (!Number.isFinite(latitudeNumber) || latitudeNumber < -90 || latitudeNumber > 90) {
+        coordinateErrors.latitude = 'Latitude must be a number between -90 and 90.'
+      }
+      if (!Number.isFinite(longitudeNumber) || longitudeNumber < -180 || longitudeNumber > 180) {
+        coordinateErrors.longitude = 'Longitude must be a number between -180 and 180.'
+      }
+    }
+
+    if (Object.keys(coordinateErrors).length > 0) {
+      setFieldErrors(coordinateErrors)
+      setError('Review the highlighted fields and try again.')
+      setSuccess('')
+      return
+    }
 
     setFieldErrors({})
     setError('')
@@ -145,6 +210,8 @@ function HospitalProfile({ rejectedRegistration = false }) {
       }
       data.append('short_description', String(form.short_description ?? '').trim())
       data.append('overview', String(form.overview ?? '').trim())
+      data.append('latitude', latitudeText)
+      data.append('longitude', longitudeText)
       data.append('specialties', JSON.stringify(listFromText(String(form.specialties ?? ''))))
       data.append('services', JSON.stringify(listFromText(String(form.services ?? ''))))
       if (logoFile) data.append('logo', logoFile)
@@ -170,6 +237,7 @@ function HospitalProfile({ rejectedRegistration = false }) {
       }))
       setSelectedLogo(null)
       setRemoveLogo(false)
+      setLocationMessage('')
       setIsEditing(false)
       setSuccess(response.message || 'Hospital profile updated.')
     } catch (requestError) {
@@ -226,6 +294,7 @@ function HospitalProfile({ rejectedRegistration = false }) {
     setError('')
     setSuccess('')
     setFieldErrors({})
+    setLocationMessage('')
     setIsEditing(true)
   }
 
@@ -237,6 +306,11 @@ function HospitalProfile({ rejectedRegistration = false }) {
     .map((word) => word[0])
     .join('')
     .toUpperCase()
+  const hasCoordinates = profile
+    && profile.latitude !== null
+    && profile.latitude !== undefined
+    && profile.longitude !== null
+    && profile.longitude !== undefined
 
   return (
     <main className="main-content hospital-profile-page">
@@ -379,6 +453,57 @@ function HospitalProfile({ rejectedRegistration = false }) {
                     </label>
                   ))}
 
+                  <label>
+                    Latitude (optional)
+                    <input
+                      type="number"
+                      step="any"
+                      min="-90"
+                      max="90"
+                      placeholder="e.g. 30.4660000"
+                      value={form.latitude}
+                      onChange={(event) => changeField('latitude', event.target.value)}
+                      aria-invalid={Boolean(fieldErrors.latitude)}
+                      aria-describedby={fieldErrors.latitude ? 'profile-latitude-error' : undefined}
+                    />
+                    {fieldErrors.latitude && <span id="profile-latitude-error" className="hospital-field-error">{fieldErrors.latitude}</span>}
+                  </label>
+
+                  <label>
+                    Longitude (optional)
+                    <input
+                      type="number"
+                      step="any"
+                      min="-180"
+                      max="180"
+                      placeholder="e.g. 31.1850000"
+                      value={form.longitude}
+                      onChange={(event) => changeField('longitude', event.target.value)}
+                      aria-invalid={Boolean(fieldErrors.longitude)}
+                      aria-describedby={fieldErrors.longitude ? 'profile-longitude-error' : undefined}
+                    />
+                    {fieldErrors.longitude && <span id="profile-longitude-error" className="hospital-field-error">{fieldErrors.longitude}</span>}
+                  </label>
+
+                  <div className="profile-field-wide">
+                    <button
+                      type="button"
+                      className="secondary-button"
+                      onClick={useCurrentLocation}
+                      disabled={isLocating || isSaving}
+                    >
+                      {isLocating ? 'Detecting location…' : 'Use my current location'}
+                    </button>
+                    <span className="profile-field-hint" style={{ display: 'block', marginTop: '8px' }}>
+                      Families use this location to find the nearest hospital. For the most accurate result, press the button while you are inside the hospital.
+                    </span>
+                    {locationMessage && (
+                      <span className="profile-field-hint" role="status" style={{ display: 'block', marginTop: '8px' }}>
+                        {locationMessage}
+                      </span>
+                    )}
+                  </div>
+
                   <label className="profile-field-wide">
                     Short description (optional)
                     <textarea
@@ -455,6 +580,7 @@ function HospitalProfile({ rejectedRegistration = false }) {
                   <div><dt>Address</dt><dd>{[profile.address, profile.city, profile.governorate].filter(Boolean).join(', ') || 'Not provided'}</dd></div>
                   <div><dt>Website</dt><dd>{profile.website_url ? <a href={profile.website_url} target="_blank" rel="noreferrer">{profile.website_url}</a> : 'Not provided'}</dd></div>
                   <div><dt>Location</dt><dd>{profile.location_url ? <a href={profile.location_url} target="_blank" rel="noreferrer">Open location map</a> : 'Not provided'}</dd></div>
+                  <div><dt>Coordinates</dt><dd>{hasCoordinates ? `${profile.latitude}, ${profile.longitude}` : 'Not provided'}</dd></div>
                 </dl>
               </article>
               <article className="panel profile-detail-card">
