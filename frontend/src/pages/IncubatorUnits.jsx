@@ -20,13 +20,15 @@ function formatPrice(value, language) {
   }).format(Number(value))
 }
 
-function formatUpdatedAt(value, language) {
-  if (!value) return 'Availability has not been reported yet.'
+function formatUpdatedAt(value, language, t) {
+  if (!value) return t('Availability has not been reported yet.')
 
   const date = new Date(value)
   return Number.isNaN(date.getTime())
-    ? 'Last update time is unavailable.'
-    : `Last reported ${date.toLocaleString(language === 'ar' ? 'ar-EG' : 'en-US')}`
+    ? t('Last update time is unavailable.')
+    : t('Last reported {date}', {
+      date: date.toLocaleString(language === 'ar' ? 'ar-EG' : 'en-US'),
+    })
 }
 
 function availabilityStatus(unit) {
@@ -352,7 +354,7 @@ function IncubatorUnits() {
                   <div><span>Currently available</span><strong>{unit.available_capacity}</strong></div>
                   <div><span>Price (EGP)</span><strong>{formatPrice(unit.price, language)}</strong></div>
                 </div>
-                <p className="availability-updated">{formatUpdatedAt(unit.availability_updated_at, language)}</p>
+                <p className="availability-updated">{formatUpdatedAt(unit.availability_updated_at, language, t)}</p>
                 <div className="incubator-card-actions">
                   <button type="button" className="secondary-button" onClick={() => startEditing(unit)}>
                     {isHospitalStaff ? 'Update availability' : 'Edit'}

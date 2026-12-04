@@ -30,12 +30,14 @@ const availabilityStatuses = [
   ['unknown', 'Unknown'],
 ]
 
-function reportedAt(value, language) {
-  if (!value) return 'Availability has not been reported yet.'
+function reportedAt(value, language, t) {
+  if (!value) return t('Availability has not been reported yet.')
   const date = new Date(value)
   return Number.isNaN(date.getTime())
-    ? 'Last-reported time is unavailable.'
-    : `Last reported ${date.toLocaleString(language === 'ar' ? 'ar-EG' : 'en-US')}`
+    ? t('Last-reported time is unavailable.')
+    : t('Last reported {date}', {
+      date: date.toLocaleString(language === 'ar' ? 'ar-EG' : 'en-US'),
+    })
 }
 
 function Equipment() {
@@ -395,7 +397,7 @@ function Equipment() {
             <h2>Equipment inventory</h2>
             <p>Each record represents one shared status group or one individually tracked item.</p>
           </div>
-          <span className="count-badge">{equipment.length} records</span>
+          <span className="count-badge">{t('{count} records', { count: equipment.length })}</span>
         </div>
 
         {isLoading ? (
@@ -429,7 +431,7 @@ function Equipment() {
                   <p><span>Asset label</span><strong>{item.asset_label || '—'}</strong></p>
                 </div>
                 {item.notes && <p className="equipment-notes"><strong>Internal notes:</strong> {item.notes}</p>}
-                <p className="availability-updated">{reportedAt(item.availability_reported_at, language)}</p>
+                <p className="availability-updated">{reportedAt(item.availability_reported_at, language, t)}</p>
                 <div className="incubator-card-actions">
                   <button type="button" className="secondary-button" onClick={() => startEditing(item)}>
                     {isHospitalStaff ? 'Update status' : 'Edit'}

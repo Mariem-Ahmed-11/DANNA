@@ -117,6 +117,19 @@ admins and staff can create, list, inspect, update, and delete records through
 hospital; an optional neonatal unit must belong to that same hospital. The
 server controls `hospital_id` and `availability_reported_at`.
 
+Customer booking requests can be submitted without an account to
+`POST /api/public/incubator-bookings` (limited to 10 requests per minute). The
+request body accepts `incubator_unit_id`, `customer_name`, `customer_phone`, and
+optional `customer_email`, `preferred_date` (today or later), and `notes`. The
+server derives the hospital, unit name, and price from the selected unit and
+accepts requests only for approved hospitals with reported available capacity.
+The response starts with status `pending`; a request does not reserve capacity
+or change the hospital's reported availability. Hospital admins and staff can
+see only their own requests through `GET
+/api/hospital/incubator-bookings`. The workspace page at
+`/incubator-bookings` displays customer contact details and request information;
+confirmation and cancellation actions are not part of this workflow.
+
 Equipment uses `shared_quantity` or `individual` tracking. Individual records
 must have quantity `1`; shared quantities represent items with one common
 operational and availability status. Operational statuses are `operational`,

@@ -61,6 +61,11 @@ class Hospital extends Model
         return $this->hasMany(IncubatorUnit::class);
     }
 
+    public function incubatorBookings(): HasMany
+    {
+        return $this->hasMany(IncubatorBooking::class);
+    }
+
     public function equipment(): HasMany
     {
         return $this->hasMany(HospitalEquipment::class);
@@ -69,6 +74,11 @@ class Hospital extends Model
     public function medicalServices(): HasMany
     {
         return $this->hasMany(MedicalService::class);
+    }
+
+    public function doctors(): HasMany
+    {
+        return $this->hasMany(Doctor::class);
     }
 
     public function dataReviewSubmissions(): HasMany

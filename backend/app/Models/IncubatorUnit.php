@@ -35,4 +35,9 @@ class IncubatorUnit extends Model
     {
         return $this->hasMany(HospitalEquipment::class);
     }
+
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(IncubatorBooking::class);
+    }
 }

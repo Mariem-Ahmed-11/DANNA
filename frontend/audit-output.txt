@@ -1,0 +1,48 @@
+﻿dictionary keys: 1183
+targeted candidates: 1475
+targeted missing: 14
+broad UI-like literals: 1087
+broad missing: 23
+
+--- TARGETED MISSING ---
+components\AdminShell.jsx:413 [jsx-text] "Γîÿ K"
+components\HospitalFooter.jsx:17 [jsx-text] "DANNA ┬╖"
+components\Icon.jsx:253 [array] "chevronRight"
+components\Icon.jsx:253 [array] "chevronLeft"
+components\Icon.jsx:253 [array] "arrowRight"
+pages\AdminSettings.jsx:30 [jsx-text] "╪º┘ä╪╣╪▒╪¿┘è╪⌐"
+pages\HospitalLifecycleAccess.jsx:93 [t] "ar-EG"
+pages\HospitalLifecycleAccess.jsx:93 [t] "en-US"
+useDialogA11y.js:4 [array] "a[href]"
+useDialogA11y.js:5 [array] "button:not([disabled])"
+useDialogA11y.js:6 [array] "textarea:not([disabled])"
+useDialogA11y.js:7 [array] "input:not([disabled]):not([type=\"hidden\"])"
+useDialogA11y.js:8 [array] "select:not([disabled])"
+useDialogA11y.js:9 [array] "[tabindex]:not([tabindex=\"-1\"])"
+
+--- BROAD MISSING (not already targeted) ---
+components\Icon.jsx:22 "M9 11h6M9 15h4"
+components\Icon.jsx:28 "M14 2v4h4"
+components\Icon.jsx:48 "M4 20V10M10 20V4M16 20v-7M22 20H2"
+components\Icon.jsx:72 "M4 12h15m-6-6 6 6-6 6"
+components\Icon.jsx:73 "M7 17 17 7M7 7h10v10"
+components\Icon.jsx:74 "M12 19V5m-6 6 6-6 6 6"
+components\Icon.jsx:75 "M12 5v14m6-6-6 6-6-6"
+components\Icon.jsx:76 "M4 6h16M4 12h16M4 18h16"
+components\Icon.jsx:81 "M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"
+components\Icon.jsx:91 "M12 5v14M5 12h14"
+components\Icon.jsx:125 "M6 6l12 12M18 6 6 18"
+components\Icon.jsx:128 "M10 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h3"
+components\Icon.jsx:129 "M15 8l4 4-4 4M19 12H9"
+components\Icon.jsx:149 "M3 3h3M12 3h3"
+components\Icon.jsx:158 "M9 20v-6h6v6"
+components\Icon.jsx:178 "M10 11v5M14 11v5"
+components\Icon.jsx:196 "M3 3l18 18"
+components\Icon.jsx:209 "M3 18V7M21 18v-6a2 2 0 0 0-2-2H9v8"
+components\Icon.jsx:216 "M8 3v4M16 3v4M3 10h18"
+components\Icon.jsx:221 "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+components\Icon.jsx:228 "M4 21a8 8 0 0 1 16 0"
+components\Icon.jsx:233 "M4 6h10M18 6h2M4 12h2M10 12h10M4 18h10M18 18h2"
+
+Arabic source strings outside i18n: 1
+components\AdminShell.jsx:425 "╪º┘ä╪╣╪▒╪¿┘è╪⌐"

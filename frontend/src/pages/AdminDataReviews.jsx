@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ApiError, apiRequest } from '../api'
+import { useLocale } from '../i18n'
 import '../App.css'
 
 const typeLabels = {
@@ -31,6 +32,8 @@ function formatValue(value) {
 }
 
 function AdminDataReviews() {
+  const { t, language } = useLocale()
+  const dateLocale = language === 'ar' ? 'ar-EG' : 'en-US'
   const [submissions, setSubmissions] = useState([])
   const [selected, setSelected] = useState(null)
   const [history, setHistory] = useState([])
@@ -62,7 +65,7 @@ function AdminDataReviews() {
         setError('')
       } catch (requestError) {
         if (requestError.name !== 'AbortError') {
-          setLoadError(requestError.message || 'Review submissions could not be loaded.')
+          setLoadError(t(requestError.message || 'Review submissions could not be loaded.'))
         }
       } finally {
         if (!controller.signal.aborted) setIsLoading(false)
@@ -71,7 +74,7 @@ function AdminDataReviews() {
 
     loadSubmissions()
     return () => controller.abort()
-  }, [reloadKey])
+  }, [reloadKey, t])
 
   const hospitals = useMemo(() => {
     const unique = new Map()
@@ -107,7 +110,7 @@ function AdminDataReviews() {
     } catch (requestError) {
       setHistory([])
       setSelected(null)
-      setError(requestError.message || 'Review history could not be loaded.')
+      setError(t(requestError.message || 'Review history could not be loaded.'))
     } finally {
       setHistoryLoadingId(null)
     }
@@ -128,7 +131,7 @@ function AdminDataReviews() {
             : {}),
         }
       )
-      setSuccess(response.message || 'Review decision recorded.')
+      setSuccess(t(response.message || 'Review decision recorded.'))
       setIsLoading(true)
       setLoadError('')
       setReloadKey((current) => current + 1)
@@ -139,9 +142,9 @@ function AdminDataReviews() {
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 422) {
         const message = requestError.errors?.reason?.[0]
-        setError(message || 'The review decision contains invalid information.')
+        setError(t(message || 'The review decision contains invalid information.'))
       } else {
-        setError(requestError.message || 'The review decision could not be saved.')
+        setError(t(requestError.message || 'The review decision could not be saved.'))
       }
     } finally {
       setWorkingId(null)
@@ -169,11 +172,6 @@ function AdminDataReviews() {
           {isLoading ? 'Loading…' : 'Refresh'}
         </button>
       </header>
-
-      <div className="availability-notice" role="note">
-        Approval applies only to the submitted information snapshot. It does not publish an API,
-        approve a hospital account, or verify current equipment or incubator availability.
-      </div>
 
       {success && <div className="hospital-feedback success" role="status">{success}</div>}
       {error && <div className="hospital-feedback error" role="alert">{error}</div>}
@@ -235,20 +233,20 @@ function AdminDataReviews() {
                 <div className="data-review-heading">
                   <div>
                     <span className="eyebrow">
-                      {typeLabels[submission.target_type] || submission.target_type}
+                      {t(typeLabels[submission.target_type] || submission.target_type)}
                       {' · '}{submission.hospital_name}
                     </span>
                     <h2>{submission.snapshot?.name || submission.hospital_name}</h2>
                   </div>
                   <span className={`review-status-badge review-status-${submission.status}`}>
-                    {statusLabels[submission.status] || submission.status}
+                    {t(statusLabels[submission.status] || submission.status)}
                   </span>
                 </div>
 
                 <p className="data-review-meta">
-                  Submitted {new Date(submission.submitted_at).toLocaleString()}
-                  {submission.reviewer_name && ` · Reviewed by ${submission.reviewer_name}`}
-                  {submission.reviewed_at && ` · ${new Date(submission.reviewed_at).toLocaleString()}`}
+                  {t('Submitted {date}', { date: new Date(submission.submitted_at).toLocaleString(dateLocale) })}
+                  {submission.reviewer_name && ` · ${t('Reviewed by {name}', { name: submission.reviewer_name })}`}
+                  {submission.reviewed_at && ` · ${new Date(submission.reviewed_at).toLocaleString(dateLocale)}`}
                 </p>
 
                 <dl className="review-snapshot">
@@ -289,10 +287,10 @@ function AdminDataReviews() {
                     {!historyLoadingId && history.length === 0 && <li>No review history is available.</li>}
                     {history.map((entry) => (
                       <li key={entry.id}>
-                        <strong>{statusLabels[entry.status] || entry.status}</strong>
-                        <span>Submitted {new Date(entry.submitted_at).toLocaleString()}</span>
-                        {entry.reviewer_name && <span>Reviewed by {entry.reviewer_name}</span>}
-                        {entry.reviewed_at && <span>{new Date(entry.reviewed_at).toLocaleString()}</span>}
+                        <strong>{t(statusLabels[entry.status] || entry.status)}</strong>
+                        <span>{t('Submitted {date}', { date: new Date(entry.submitted_at).toLocaleString(dateLocale) })}</span>
+                        {entry.reviewer_name && <span>{t('Reviewed by {name}', { name: entry.reviewer_name })}</span>}
+                        {entry.reviewed_at && <span>{new Date(entry.reviewed_at).toLocaleString(dateLocale)}</span>}
                         {entry.feedback && <p>{entry.feedback}</p>}
                       </li>
                     ))}
@@ -319,7 +317,9 @@ function AdminDataReviews() {
                           ...current,
                           [submission.id]: event.target.value,
                         }))}
-                        aria-label={`Reason for changes to ${submission.snapshot?.name || submission.hospital_name}`}
+                        aria-label={t('Reason for changes to {name}', {
+                          name: submission.snapshot?.name || submission.hospital_name,
+                        })}
                         required
                       />
                     </label>

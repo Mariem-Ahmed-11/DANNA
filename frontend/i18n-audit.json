@@ -1,0 +1,238 @@
+{
+  "dictSize": 1205,
+  "candidates": 1527,
+  "missing": [
+    {
+      "value": "⌘ K",
+      "file": "components\\AdminShell.jsx",
+      "line": 415,
+      "kind": "jsx-text"
+    },
+    {
+      "value": "DANNA ·",
+      "file": "components\\HospitalFooter.jsx",
+      "line": 17,
+      "kind": "jsx-text"
+    },
+    {
+      "value": "chevronRight",
+      "file": "components\\Icon.jsx",
+      "line": 253,
+      "kind": "array"
+    },
+    {
+      "value": "chevronLeft",
+      "file": "components\\Icon.jsx",
+      "line": 253,
+      "kind": "array"
+    },
+    {
+      "value": "arrowRight",
+      "file": "components\\Icon.jsx",
+      "line": 253,
+      "kind": "array"
+    },
+    {
+      "value": "العربية",
+      "file": "pages\\AdminSettings.jsx",
+      "line": 30,
+      "kind": "jsx-text"
+    },
+    {
+      "value": "ar-EG",
+      "file": "pages\\Equipment.jsx",
+      "line": 39,
+      "kind": "t"
+    },
+    {
+      "value": "en-US",
+      "file": "pages\\Equipment.jsx",
+      "line": 39,
+      "kind": "t"
+    },
+    {
+      "value": "ar-EG",
+      "file": "pages\\HospitalLifecycleAccess.jsx",
+      "line": 93,
+      "kind": "t"
+    },
+    {
+      "value": "en-US",
+      "file": "pages\\HospitalLifecycleAccess.jsx",
+      "line": 93,
+      "kind": "t"
+    },
+    {
+      "value": "ar-EG",
+      "file": "pages\\IncubatorUnits.jsx",
+      "line": 30,
+      "kind": "t"
+    },
+    {
+      "value": "en-US",
+      "file": "pages\\IncubatorUnits.jsx",
+      "line": 30,
+      "kind": "t"
+    },
+    {
+      "value": "a[href]",
+      "file": "useDialogA11y.js",
+      "line": 4,
+      "kind": "array"
+    },
+    {
+      "value": "button:not([disabled])",
+      "file": "useDialogA11y.js",
+      "line": 5,
+      "kind": "array"
+    },
+    {
+      "value": "textarea:not([disabled])",
+      "file": "useDialogA11y.js",
+      "line": 6,
+      "kind": "array"
+    },
+    {
+      "value": "input:not([disabled]):not([type=\"hidden\"])",
+      "file": "useDialogA11y.js",
+      "line": 7,
+      "kind": "array"
+    },
+    {
+      "value": "select:not([disabled])",
+      "file": "useDialogA11y.js",
+      "line": 8,
+      "kind": "array"
+    },
+    {
+      "value": "[tabindex]:not([tabindex=\"-1\"])",
+      "file": "useDialogA11y.js",
+      "line": 9,
+      "kind": "array"
+    }
+  ],
+  "broad": [
+    {
+      "value": "DANNA ·",
+      "file": "components\\HospitalFooter.jsx",
+      "line": 17
+    },
+    {
+      "value": "M9 11h6M9 15h4",
+      "file": "components\\Icon.jsx",
+      "line": 22
+    },
+    {
+      "value": "M14 2v4h4",
+      "file": "components\\Icon.jsx",
+      "line": 28
+    },
+    {
+      "value": "M4 20V10M10 20V4M16 20v-7M22 20H2",
+      "file": "components\\Icon.jsx",
+      "line": 48
+    },
+    {
+      "value": "M4 12h15m-6-6 6 6-6 6",
+      "file": "components\\Icon.jsx",
+      "line": 72
+    },
+    {
+      "value": "M7 17 17 7M7 7h10v10",
+      "file": "components\\Icon.jsx",
+      "line": 73
+    },
+    {
+      "value": "M12 19V5m-6 6 6-6 6 6",
+      "file": "components\\Icon.jsx",
+      "line": 74
+    },
+    {
+      "value": "M12 5v14m6-6-6 6-6-6",
+      "file": "components\\Icon.jsx",
+      "line": 75
+    },
+    {
+      "value": "M4 6h16M4 12h16M4 18h16",
+      "file": "components\\Icon.jsx",
+      "line": 76
+    },
+    {
+      "value": "M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z",
+      "file": "components\\Icon.jsx",
+      "line": 81
+    },
+    {
+      "value": "M12 5v14M5 12h14",
+      "file": "components\\Icon.jsx",
+      "line": 91
+    },
+    {
+      "value": "M6 6l12 12M18 6 6 18",
+      "file": "components\\Icon.jsx",
+      "line": 125
+    },
+    {
+      "value": "M10 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h3",
+      "file": "components\\Icon.jsx",
+      "line": 128
+    },
+    {
+      "value": "M15 8l4 4-4 4M19 12H9",
+      "file": "components\\Icon.jsx",
+      "line": 129
+    },
+    {
+      "value": "M3 3h3M12 3h3",
+      "file": "components\\Icon.jsx",
+      "line": 149
+    },
+    {
+      "value": "M9 20v-6h6v6",
+      "file": "components\\Icon.jsx",
+      "line": 158
+    },
+    {
+      "value": "M10 11v5M14 11v5",
+      "file": "components\\Icon.jsx",
+      "line": 178
+    },
+    {
+      "value": "M3 3l18 18",
+      "file": "components\\Icon.jsx",
+      "line": 196
+    },
+    {
+      "value": "M3 18V7M21 18v-6a2 2 0 0 0-2-2H9v8",
+      "file": "components\\Icon.jsx",
+      "line": 209
+    },
+    {
+      "value": "M8 3v4M16 3v4M3 10h18",
+      "file": "components\\Icon.jsx",
+      "line": 216
+    },
+    {
+      "value": "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4",
+      "file": "components\\Icon.jsx",
+      "line": 221
+    },
+    {
+      "value": "M4 21a8 8 0 0 1 16 0",
+      "file": "components\\Icon.jsx",
+      "line": 228
+    },
+    {
+      "value": "M4 6h10M18 6h2M4 12h2M10 12h10M4 18h10M18 18h2",
+      "file": "components\\Icon.jsx",
+      "line": 233
+    }
+  ],
+  "arabicSource": [
+    {
+      "value": "العربية",
+      "file": "components\\AdminShell.jsx",
+      "line": 427
+    }
+  ]
+}

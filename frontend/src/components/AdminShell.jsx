@@ -15,12 +15,15 @@ const primaryNav = [
     badge: 'registration',
   },
   { label: 'Data Review', icon: 'fileCheck', path: '/data-reviews', badge: 'reviews' },
+  { label: 'Doctors', icon: 'stethoscope', path: '/doctors' },
+  { label: 'Store', icon: 'store', path: '/store' },
   { label: 'Users', icon: 'users', path: '/users' },
 ]
 
 const hospitalNav = [
   { label: 'Workspace', icon: 'dashboard', path: '/' },
   { label: 'Incubator Units', icon: 'bed', path: '/incubators' },
+  { label: 'Incubator Bookings', icon: 'clipboard', path: '/incubator-bookings' },
   { label: 'Equipment', icon: 'activity', path: '/equipment' },
   { label: 'Services', icon: 'heartPulse', path: '/services' },
   { label: 'Staff', icon: 'users', path: '/staff' },
@@ -58,6 +61,7 @@ export default function AdminShell({
     '/data-reviews',
     '/users',
     '/incubators',
+    '/incubator-bookings',
     '/equipment',
     '/services',
     '/staff',

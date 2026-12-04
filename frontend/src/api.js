@@ -16,6 +16,18 @@ export class ApiError extends Error {
   }
 }
 
+async function fetchWithConnectionError(url, options) {
+  try {
+    return await fetch(url, options)
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new ApiError('Could not connect to DANNA. Check your connection and try again.', 0)
+    }
+
+    throw error
+  }
+}
+
 function getXsrfToken() {
   const tokenCookie = document.cookie
     .split('; ')
@@ -25,7 +37,7 @@ function getXsrfToken() {
 }
 
 async function ensureCsrfCookie() {
-  const response = await fetch(`${API_BASE_URL}/sanctum/csrf-cookie`, {
+  const response = await fetchWithConnectionError(`${API_BASE_URL}/sanctum/csrf-cookie`, {
     method: 'GET',
     credentials: 'include',
     headers: { Accept: 'application/json' },
@@ -66,7 +78,7 @@ export async function apiRequest(path, options = {}) {
     headers.set('X-XSRF-TOKEN', xsrfToken)
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetchWithConnectionError(`${API_BASE_URL}${path}`, {
     ...options,
     method,
     headers,

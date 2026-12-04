@@ -21,6 +21,8 @@ import AdminDataReviews from './pages/AdminDataReviews'
 import AdminDashboard from './pages/AdminDashboard'
 import AdminHospitalDetail from './pages/AdminHospitalDetail'
 import AdminUsers from './pages/AdminUsers'
+import AdminDoctors from './pages/AdminDoctors'
+import AdminStore from './pages/AdminStore'
 import AdminProfile from './pages/AdminProfile'
 import AdminReports from './pages/AdminReports'
 import AdminSettings from './pages/AdminSettings'
@@ -29,6 +31,7 @@ import AdminAbout from './pages/AdminAbout'
 import AdminPlatformGuide from './pages/AdminPlatformGuide'
 import HospitalDashboard from './pages/HospitalDashboard'
 import HospitalStaff from './pages/HospitalStaff'
+import HospitalIncubatorBookings from './pages/HospitalIncubatorBookings'
 import AcceptStaffInvitation from './pages/AcceptStaffInvitation'
 import ForgotPassword from './pages/ForgotPassword'
 import ResetPassword from './pages/ResetPassword'
@@ -53,7 +56,7 @@ function AuthStatusScreen({ message, onRetry }) {
         <img
           className="login-logo"
           src="/dhana-logo-removebg-preview.png"
-          alt={t('DANNA (ضنى) neonatal-care logo')}
+          alt={t('DANNA neonatal-care logo')}
         />
         <h1>{t(message)}</h1>
         {onRetry && (
@@ -76,6 +79,7 @@ function ProtectedRoute({ children }) {
     '/hospital-requests',
     '/data-reviews',
     '/incubators',
+    '/incubator-bookings',
     '/equipment',
     '/services',
     '/staff',
@@ -83,6 +87,8 @@ function ProtectedRoute({ children }) {
     '/hospital-corrections',
     '/change-password',
     '/users',
+    '/doctors',
+    '/store',
     '/profile',
     '/settings',
     '/reports',
@@ -202,7 +208,7 @@ function DashboardLayout() {
         <aside className="sidebar">
           <div className="brand">
             <img className="brand-logo" src="/dhana-logo-removebg-preview.png" alt={t('DANNA logo')} />
-            <div><h2>DANNA</h2><span>{t('ضنى · Neonatal Care')}</span></div>
+            <div><h2>DANNA</h2><span>{t('DANNA · Neonatal Care')}</span></div>
           </div>
           <div className="menu-label">{t('ACCOUNT STATUS')}</div>
           <nav className="navigation">
@@ -258,6 +264,7 @@ function DashboardLayout() {
             element={['hospital_admin', 'hospital_staff'].includes(user?.role) ? <HospitalProfile /> : <Hospitals />}
           />
           <Route path="/incubators" element={<IncubatorUnits />} />
+          <Route path="/incubator-bookings" element={<HospitalIncubatorBookings />} />
           <Route path="/equipment" element={<Equipment />} />
           <Route path="/services" element={<MedicalServices />} />
           <Route path="/data-reviews" element={<HospitalDataReviews />} />
@@ -378,6 +385,22 @@ function DashboardLayout() {
           }
         />
         <Route path="/users" element={<AdminUsers />} />
+        <Route
+          path="/doctors"
+          element={
+            <RoleRoute role="super_admin">
+              <AdminDoctors />
+            </RoleRoute>
+          }
+        />
+        <Route
+          path="/store"
+          element={
+            <RoleRoute role="super_admin">
+              <AdminStore />
+            </RoleRoute>
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AdminShell>
@@ -404,6 +427,7 @@ function AppRoutes() {
       '/hospital-requests',
       '/data-reviews',
       '/incubators',
+      '/incubator-bookings',
       '/equipment',
       '/services',
       '/staff',
@@ -411,6 +435,8 @@ function AppRoutes() {
       '/hospital-corrections',
       '/change-password',
       '/users',
+      '/doctors',
+      '/store',
       '/profile',
       '/settings',
       '/reports',

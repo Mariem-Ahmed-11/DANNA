@@ -142,7 +142,7 @@ function HospitalProfile({ rejectedRegistration = false }) {
     setLocationMessage('')
 
     if (!navigator.geolocation) {
-      setLocationMessage('This browser does not support location. Please enter the coordinates manually.')
+      setLocationMessage(t('This browser does not support location. Please enter the coordinates manually.'))
       return
     }
 
@@ -153,14 +153,14 @@ function HospitalProfile({ rejectedRegistration = false }) {
         const longitude = position.coords.longitude.toFixed(7)
         setForm((current) => ({ ...current, latitude, longitude }))
         setFieldErrors((current) => ({ ...current, latitude: '', longitude: '' }))
-        setLocationMessage('Location detected. Check the numbers, then press Save profile.')
+        setLocationMessage(t('Location detected. Check the numbers, then press Save profile.'))
         setIsLocating(false)
       },
       (geoError) => {
         setLocationMessage(
           geoError.code === 1
-            ? 'Location permission was denied. Allow location access in the browser, or enter the coordinates manually.'
-            : 'Your location could not be detected. Please try again or enter the coordinates manually.'
+            ? t('Location permission was denied. Allow location access in the browser, or enter the coordinates manually.')
+            : t('Your location could not be detected. Please try again or enter the coordinates manually.')
         )
         setIsLocating(false)
       },
@@ -177,17 +177,17 @@ function HospitalProfile({ rejectedRegistration = false }) {
     const coordinateErrors = {}
 
     if ((latitudeText === '') !== (longitudeText === '')) {
-      const message = 'Enter both latitude and longitude, or leave both empty.'
+      const message = t('Enter both latitude and longitude, or leave both empty.')
       coordinateErrors.latitude = message
       coordinateErrors.longitude = message
     } else if (latitudeText !== '') {
       const latitudeNumber = Number(latitudeText)
       const longitudeNumber = Number(longitudeText)
       if (!Number.isFinite(latitudeNumber) || latitudeNumber < -90 || latitudeNumber > 90) {
-        coordinateErrors.latitude = 'Latitude must be a number between -90 and 90.'
+        coordinateErrors.latitude = t('Latitude must be a number between -90 and 90.')
       }
       if (!Number.isFinite(longitudeNumber) || longitudeNumber < -180 || longitudeNumber > 180) {
-        coordinateErrors.longitude = 'Longitude must be a number between -180 and 180.'
+        coordinateErrors.longitude = t('Longitude must be a number between -180 and 180.')
       }
     }
 
@@ -437,7 +437,7 @@ function HospitalProfile({ rejectedRegistration = false }) {
                 <div className="profile-fields-grid">
                   {textFields.map(([field, label, maxLength]) => (
                     <label key={field} className={field === 'address' ? 'profile-field-wide' : ''}>
-                      {label}{['name', 'city'].includes(field) ? ' *' : ' (optional)'}
+                      {t(label)}{['name', 'city'].includes(field) ? ' *' : ` (${t('optional')})`}
                       <input
                         type={field === 'contact_email' ? 'email' : field.endsWith('_url') ? 'url' : field === 'establishment_year' ? 'number' : field === 'phone' ? 'tel' : 'text'}
                         required={['name', 'city'].includes(field)}
@@ -460,7 +460,7 @@ function HospitalProfile({ rejectedRegistration = false }) {
                       step="any"
                       min="-90"
                       max="90"
-                      placeholder="e.g. 30.4660000"
+                      placeholder={t('e.g. 30.4660000')}
                       value={form.latitude}
                       onChange={(event) => changeField('latitude', event.target.value)}
                       aria-invalid={Boolean(fieldErrors.latitude)}
@@ -476,7 +476,7 @@ function HospitalProfile({ rejectedRegistration = false }) {
                       step="any"
                       min="-180"
                       max="180"
-                      placeholder="e.g. 31.1850000"
+                      placeholder={t('e.g. 31.1850000')}
                       value={form.longitude}
                       onChange={(event) => changeField('longitude', event.target.value)}
                       aria-invalid={Boolean(fieldErrors.longitude)}

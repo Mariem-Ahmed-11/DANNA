@@ -20,7 +20,7 @@ const statusLabels = {
 
 function HospitalDataReviews() {
   const { user } = useAuth()
-  const { language } = useLocale()
+  const { language, t } = useLocale()
   const dateLocale = language === 'ar' ? 'ar-EG' : 'en-US'
   const [records, setRecords] = useState([])
   const [loadError, setLoadError] = useState('')
@@ -46,7 +46,7 @@ function HospitalDataReviews() {
         setError('')
       } catch (requestError) {
         if (requestError.name !== 'AbortError') {
-          setLoadError(requestError.message || 'Review statuses could not be loaded.')
+          setLoadError(t(requestError.message || 'Review statuses could not be loaded.'))
         }
       } finally {
         if (!controller.signal.aborted) setIsLoading(false)
@@ -55,7 +55,7 @@ function HospitalDataReviews() {
 
     loadReviews()
     return () => controller.abort()
-  }, [reloadKey])
+  }, [reloadKey, t])
 
   async function submitForReview(record) {
     const key = `${record.target_type}:${record.target_id}`
@@ -68,15 +68,15 @@ function HospitalDataReviews() {
         `/api/hospital/data-reviews/${record.target_type}/${record.target_id}`,
         { method: 'POST' }
       )
-      setSuccess(response.message || 'Information submitted for review.')
+      setSuccess(t(response.message || 'Information submitted for review.'))
       setIsLoading(true)
       setLoadError('')
       setReloadKey((current) => current + 1)
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 422) {
-        setError('The submission included invalid review metadata. Refresh and try again.')
+        setError(t('The submission included invalid review metadata. Refresh and try again.'))
       } else {
-        setError(requestError.message || 'Information could not be submitted for review.')
+        setError(t(requestError.message || 'Information could not be submitted for review.'))
       }
     } finally {
       setSubmittingKey('')
@@ -89,7 +89,7 @@ function HospitalDataReviews() {
         <div>
           <span className="breadcrumb">Hospital workspace / Data review</span>
           <h1>Information review</h1>
-          <p>Submit your hospital-reported information for DHANA review.</p>
+          <p>Submit your hospital-reported information for DANNA review.</p>
         </div>
         <button
           type="button"
@@ -145,17 +145,19 @@ function HospitalDataReviews() {
               <article className="panel data-review-card" key={key}>
                 <div className="data-review-heading">
                   <div>
-                    <span className="eyebrow">{typeLabels[record.target_type] || record.target_type}</span>
+                    <span className="eyebrow">{t(typeLabels[record.target_type] || record.target_type)}</span>
                     <h2>{record.title}</h2>
                   </div>
                   <span className={`review-status-badge review-status-${record.review_status}`}>
-                    {statusLabels[record.review_status] || record.review_status}
+                    {t(statusLabels[record.review_status] || record.review_status)}
                   </span>
                 </div>
 
                 {record.last_submitted_at && (
                   <p className="data-review-meta">
-                    Last submitted: {new Date(record.last_submitted_at).toLocaleString(dateLocale)}
+                    {t('Last submitted: {date}', {
+                      date: new Date(record.last_submitted_at).toLocaleString(dateLocale),
+                    })}
                   </p>
                 )}
 
@@ -179,13 +181,13 @@ function HospitalDataReviews() {
 
                 {record.history?.length > 0 && (
                   <details className="review-history">
-                    <summary>Review history ({record.history.length})</summary>
+                    <summary>{t('Review history ({count})', { count: record.history.length })}</summary>
                     <ul>
                       {record.history.map((entry, index) => (
                         <li key={`${entry.submitted_at}-${index}`}>
-                          <strong>{statusLabels[entry.status] || entry.status}</strong>
-                          <span>Submitted {new Date(entry.submitted_at).toLocaleString(dateLocale)}</span>
-                          {entry.reviewed_at && <span>Reviewed {new Date(entry.reviewed_at).toLocaleString(dateLocale)}</span>}
+                          <strong>{t(statusLabels[entry.status] || entry.status)}</strong>
+                          <span>{t('Submitted {date}', { date: new Date(entry.submitted_at).toLocaleString(dateLocale) })}</span>
+                          {entry.reviewed_at && <span>{t('Reviewed {date}', { date: new Date(entry.reviewed_at).toLocaleString(dateLocale) })}</span>}
                           {entry.feedback && <p>{entry.feedback}</p>}
                         </li>
                       ))}

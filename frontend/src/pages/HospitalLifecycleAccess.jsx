@@ -6,7 +6,7 @@ import { useLocale } from '../i18n'
 import '../App.css'
 
 function HospitalLifecycleAccess({ status }) {
-  const { language } = useLocale()
+  const { language, t } = useLocale()
   const [decision, setDecision] = useState(null)
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
@@ -26,7 +26,7 @@ function HospitalLifecycleAccess({ status }) {
         setError('')
       } catch (requestError) {
         if (requestError.name !== 'AbortError') {
-          setError(requestError.message || 'Hospital status details could not be loaded.')
+          setError(t(requestError.message || 'Hospital status details could not be loaded.'))
         }
       } finally {
         if (!controller.signal.aborted) setIsLoading(false)
@@ -35,14 +35,14 @@ function HospitalLifecycleAccess({ status }) {
 
     loadDecision()
     return () => controller.abort()
-  }, [reloadKey])
+  }, [reloadKey, t])
 
   async function signOut() {
     try {
       await logout()
       navigate('/login', { replace: true })
     } catch (logoutError) {
-      setError(logoutError.message || 'Sign out failed. Please try again.')
+      setError(t(logoutError.message || 'Sign out failed. Please try again.'))
     }
   }
 
@@ -80,7 +80,7 @@ function HospitalLifecycleAccess({ status }) {
           <p role="status">Loading hospital decision…</p>
         ) : (
           <>
-            <span className={`hospital-status ${status}`}>{status.replaceAll('_', ' ')}</span>
+            <span className={`hospital-status ${status}`}>{t(status.replaceAll('_', ' '))}</span>
             <h2>{decision?.hospital_name || 'Hospital status'}</h2>
             {decision?.decision ? (
               <>
@@ -89,7 +89,9 @@ function HospitalLifecycleAccess({ status }) {
                 </p>
                 <blockquote>{decision.decision.reason}</blockquote>
                 <p className="lifecycle-date">
-                  Decision recorded {new Date(decision.decision.created_at).toLocaleString(language === 'ar' ? 'ar-EG' : 'en-US')}
+                  {t('Decision recorded {date}', {
+                    date: new Date(decision.decision.created_at).toLocaleString(language === 'ar' ? 'ar-EG' : 'en-US'),
+                  })}
                 </p>
               </>
             ) : (

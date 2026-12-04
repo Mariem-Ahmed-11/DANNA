@@ -203,7 +203,7 @@ function HospitalStaff() {
         <div className="directory-toolbar">
           <div>
             <h2>Staff accounts</h2>
-            <p>{isLoading ? 'Loading staff…' : loadError ? 'Staff unavailable' : `${staff.length} staff accounts`}</p>
+            <p>{isLoading ? 'Loading staff…' : loadError ? 'Staff unavailable' : t('{count} staff accounts', { count: staff.length })}</p>
           </div>
           <button type="button" className="secondary-button" onClick={retry} disabled={isLoading}>
             {isLoading ? 'Loading…' : 'Refresh'}

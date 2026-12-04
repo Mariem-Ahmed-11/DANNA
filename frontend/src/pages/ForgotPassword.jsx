@@ -51,8 +51,8 @@ function ForgotPassword() {
     <main className="auth-screen">
       <section className="login-card" aria-labelledby="forgot-password-heading">
         <Link className="login-brand" to="/login" aria-label={t('DANNA sign in')}>
-          <img className="login-logo" src="/dhana-logo-removebg-preview.png" alt={t('DANNA (ضنى) neonatal-care logo')} />
-          <span><strong>DANNA</strong><small>{t('ضنى · Neonatal Care')}</small></span>
+          <img className="login-logo" src="/dhana-logo-removebg-preview.png" alt={t('DANNA neonatal-care logo')} />
+          <span><strong>DANNA</strong><small>{t('DANNA · Neonatal Care')}</small></span>
         </Link>
         <div className="login-intro">
           <span className="eyebrow">{t('ACCOUNT RECOVERY')}</span>
@@ -87,7 +87,7 @@ function ForgotPassword() {
         </form>
         <p className="login-footer"><Link to="/login">{t('Return to sign in')}</Link></p>
       </section>
-      <p className="login-footer">{t('DANNA · ضنى · Neonatal Care Management')}</p>
+      <p className="login-footer">{t('DANNA · Neonatal Care Management')}</p>
     </main>
   )
 }

@@ -29,7 +29,7 @@ export function AuthProvider({ children }) {
         setStatus('error')
         setError(
           requestError instanceof TypeError
-            ? 'Could not connect to the DHANA authentication service. Check the Laravel server and API URL.'
+            ? 'Could not connect to the DANNA authentication service. Check the Laravel server and API URL.'
             : requestError.message
         )
       }
@@ -78,7 +78,7 @@ export function AuthProvider({ children }) {
           setStatus('error')
           setError(
             requestError instanceof TypeError
-              ? 'Could not connect to the DHANA authentication service. Check the Laravel server and API URL.'
+              ? 'Could not connect to the DANNA authentication service. Check the Laravel server and API URL.'
               : requestError.message
           )
         }

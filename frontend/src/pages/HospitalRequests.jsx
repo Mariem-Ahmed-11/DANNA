@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { apiRequest } from '../api'
+import { useLocale } from '../i18n'
 import { useDialogA11y } from '../useDialogA11y'
 import '../App.css'
 
 function HospitalRequests() {
+  const { t } = useLocale()
   const location = useLocation()
   const [requests, setRequests] = useState([])
   const [loadError, setLoadError] = useState('')
@@ -36,7 +38,7 @@ function HospitalRequests() {
         setActionError('')
       } catch (requestError) {
         if (requestError.name !== 'AbortError') {
-          setLoadError(requestError.message || 'Hospital requests could not be loaded.')
+          setLoadError(t(requestError.message || 'Hospital requests could not be loaded.'))
         }
       } finally {
         if (!controller.signal.aborted) setIsLoading(false)
@@ -45,7 +47,7 @@ function HospitalRequests() {
 
     fetchRequests()
     return () => controller.abort()
-  }, [reloadKey])
+  }, [reloadKey, t])
 
   async function review(hospitalId, action, reason = null) {
     setWorkingId(hospitalId)
@@ -61,7 +63,7 @@ function HospitalRequests() {
       if (requestError.status === 422 && requestError.errors?.reason) {
         setReasonError(requestError.errors.reason[0])
       } else {
-        setActionError(requestError.message || 'The hospital review could not be saved.')
+        setActionError(t(requestError.message || 'The hospital review could not be saved.'))
       }
     } finally {
       setWorkingId(null)
@@ -72,7 +74,7 @@ function HospitalRequests() {
     event.preventDefault()
     const reason = decision?.reason?.trim() || ''
     if (reason.length < 10) {
-      setReasonError('Provide a meaningful reason of at least 10 characters.')
+      setReasonError(t('Provide a meaningful reason of at least 10 characters.'))
       return
     }
     review(decision.hospital.id, 'reject', reason)
@@ -102,7 +104,7 @@ function HospitalRequests() {
                 ? 'Loading requests…'
                 : loadError
                   ? 'Requests unavailable'
-                  : `${requests.length} pending`}
+                  : t('{count} pending', { count: requests.length })}
             </p>
           </div>
           <button
@@ -162,7 +164,9 @@ function HospitalRequests() {
                           type="button"
                           className="primary-button"
                           onClick={() => {
-                            if (window.confirm(`Approve ${hospital.name} and activate its pending Hospital Admin account?`)) {
+                            if (window.confirm(t('Approve {hospital} and activate its pending Hospital Admin account?', {
+                              hospital: hospital.name,
+                            }))) {
                               review(hospital.id, 'approve')
                             }
                           }}
@@ -193,7 +197,7 @@ function HospitalRequests() {
       {decision && (
         <div className="lifecycle-dialog-backdrop">
           <section ref={rejectionDialogRef} tabIndex={-1} className="lifecycle-dialog" role="dialog" aria-modal="true" aria-labelledby="reject-hospital-title">
-            <h2 id="reject-hospital-title">Reject {decision.hospital.name}</h2>
+            <h2 id="reject-hospital-title">{t('Reject {hospital}', { hospital: decision.hospital.name })}</h2>
             <p>This reason will be visible to the hospital administrator and saved in decision history.</p>
             <form onSubmit={submitRejection}>
               <label htmlFor="hospital-rejection-reason">Reason for rejection</label>

@@ -75,15 +75,15 @@ function RegisterHospital() {
   return (
     <main className="auth-screen">
       <section className="login-card" aria-labelledby="registration-heading">
-        <Link className="login-brand" to="/login" aria-label={t('DHANA sign in')}>
+        <Link className="login-brand" to="/login" aria-label={t('DANNA sign in')}>
           <img
             className="login-logo"
             src="/dhana-logo-removebg-preview.png"
-            alt={t('DHANA neonatal care logo')}
+            alt={t('DANNA neonatal-care logo')}
           />
           <span>
-            <strong>DHANA</strong>
-            <small>ضنى · {t('Neonatal Care')}</small>
+            <strong>DANNA</strong>
+            <small>{t('DANNA · Neonatal Care')}</small>
           </span>
         </Link>
 

@@ -70,11 +70,11 @@ function Login() {
           <img
             className="login-logo"
             src="/dhana-logo-removebg-preview.png"
-            alt={t('DANNA (ضنى) neonatal-care logo')}
+            alt={t('DANNA neonatal-care logo')}
           />
           <span>
             <strong>DANNA</strong>
-            <small>{t('ضنى · Neonatal Care')}</small>
+            <small>{t('DANNA · Neonatal Care')}</small>
           </span>
         </Link>
 
@@ -186,7 +186,7 @@ function Login() {
       </section>
 
       <p className="login-footer">
-        {t('DANNA · ضنى · Neonatal Care Management')}
+        {t('DANNA · Neonatal Care Management')}
       </p>
     </main>
   )

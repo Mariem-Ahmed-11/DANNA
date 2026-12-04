@@ -1,12 +1,12 @@
 /* eslint-disable no-dupe-keys, react-refresh/only-export-components */
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useLayoutEffect, useMemo, useState } from 'react'
 
 const STORAGE_KEY = 'danna-language'
 
 const arabic = {
   'Retry connection': 'إعادة الاتصال',
   'Checking your secure session…': 'جارٍ التحقق من جلستك الآمنة…',
-  'Could not connect to the DHANA authentication service. Check the Laravel server and API URL.': 'تعذّر الاتصال بخدمة المصادقة في DANNA. تحقق من خادم Laravel وعنوان API.',
+  'Could not connect to the DANNA authentication service. Check the Laravel server and API URL.': 'تعذّر الاتصال بخدمة المصادقة في DANNA. تحقق من خادم Laravel وعنوان API.',
   'Your account is suspended. Contact DANNA support.': 'حسابك معلّق. يُرجى التواصل مع دعم DANNA.',
   'Your account is not authorized to access this workspace.': 'حسابك غير مخوّل للوصول إلى مساحة العمل هذه.',
   'ACCOUNT STATUS': 'حالة الحساب',
@@ -324,7 +324,7 @@ const supplementalArabic = {
   'The logo field must be an image.': 'يجب أن يكون ملف الشعار صورة.',
   'The logo field must be a file of type: jpg, jpeg, png, webp.': 'يجب أن يكون ملف الشعار بإحدى الصيغ التالية: JPG أو JPEG أو PNG أو WebP.',
   'The logo field must not be greater than 2048 kilobytes.': 'يجب ألا يتجاوز حجم صورة الشعار 2 ميجابايت.',
-  'DHANA sign in': 'تسجيل الدخول إلى ضنى',
+  'DANNA sign in': 'تسجيل الدخول إلى DANNA',
   'REGISTRATION RECEIVED': 'تم استلام الطلب',
   'Awaiting review': 'بانتظار المراجعة',
   'Your hospital request is pending Super Admin review. The account will remain unavailable until the hospital is approved.': 'طلب المستشفى الخاص بك بانتظار مراجعة المسؤول العام. سيبقى الحساب غير متاح حتى تتم الموافقة على المستشفى.',
@@ -339,7 +339,7 @@ const supplementalArabic = {
   'Account administrator': 'مسؤول الحساب',
   'These details create the private hospital administrator sign-in.': 'تنشئ هذه التفاصيل تسجيل دخول خاصاً لمسؤول المستشفى.',
   'Authorized staff sign in': 'تسجيل دخول الموظفين المصرح لهم',
-  'DHANA neonatal care logo': 'شعار ضنى لرعاية حديثي الولادة',
+  'DANNA neonatal-care logo': 'شعار DANNA لرعاية حديثي الولادة',
   'Hospital name': 'اسم المستشفى', 'Governorate': 'المحافظة', 'City': 'المدينة',
   'Street address': 'عنوان الشارع', 'Hospital contact phone': 'هاتف التواصل مع المستشفى',
   'Hospital contact email': 'بريد التواصل مع المستشفى', 'Short description (optional)': 'وصف مختصر (اختياري)',
@@ -358,7 +358,7 @@ const supplementalArabic = {
   'Loading invitations…': 'جارٍ تحميل الدعوات…', 'No staff invitations have been sent.': 'لم تُرسل دعوات للطاقم.',
   'Action': 'إجراء', 'Expires': 'ينتهي', 'Accepted': 'تم القبول', 'Deactivate': 'إلغاء التنشيط', 'Reactivate': 'إعادة التنشيط', 'Saving…': 'جارٍ الحفظ…',
   'Hospital workspace / Data review': 'مساحة عمل المستشفى / مراجعة البيانات', 'Information review': 'مراجعة المعلومات',
-  'Submit your hospital-reported information for DHANA review.': 'أرسل المعلومات التي أبلغ عنها مستشفاك لمراجعة ضنى.',
+  'Submit your hospital-reported information for DANNA review.': 'أرسل المعلومات التي أبلغ عنها مستشفاك لمراجعة DANNA.',
   'Loading review statuses…': 'جارٍ تحميل حالات المراجعة…', 'Current information differs from the submitted version.': 'تختلف المعلومات الحالية عن النسخة المقدمة.',
   'Reviewer feedback': 'ملاحظات المراجع', 'Review history': 'سجل المراجعة', 'Submitted': 'تم الإرسال', 'Reviewed': 'تمت المراجعة',
   'Only a Hospital Admin can submit the hospital profile for review.': 'يمكن لمسؤول المستشفى فقط إرسال ملف المستشفى للمراجعة.',
@@ -702,7 +702,7 @@ const usersArabic = {
   'No submissions for review yet': 'لا توجد بيانات مقدمة للمراجعة حتى الآن',
   'Submitted records will appear here with their review status.': 'ستظهر السجلات المقدمة هنا مع حالة مراجعتها.',
   'Hospital profile': 'ملف المستشفى',
-  'Incubator unit': 'وحدة الحاضنات',
+  'Incubator unit': 'وحدة الحضانة',
   'Medical service': 'خدمة طبية',
   'View hospital users and manage their account activation status.': 'اعرض مستخدمي المستشفيات وأدر حالة تفعيل حساباتهم.',
   'Search users': 'البحث عن المستخدمين',
@@ -927,7 +927,7 @@ const hospitalArabic = {
   'changes requested': 'مطلوب إجراء تعديلات',
   'Hospital workspace / Data review': 'مساحة عمل المستشفى / مراجعة البيانات',
   'Information review': 'مراجعة المعلومات',
-  'Submit your hospital-reported information for DHANA review.': 'أرسل المعلومات التي أبلغ عنها المستشفى لمراجعتها من ضنى.',
+  'Submit your hospital-reported information for DANNA review.': 'أرسل المعلومات التي أبلغ عنها المستشفى لمراجعتها من DANNA.',
   'Review status is separate from hospital account approval and does not confirm current availability, clinical suitability, or admission. Availability remains hospital-reported with its own last-reported timestamp.': 'حالة المراجعة منفصلة عن اعتماد حساب المستشفى، ولا تؤكد التوافر الحالي أو الملاءمة السريرية أو القبول. ويظل التوافر مُبلغًا عنه من المستشفى مع توقيت آخر بلاغ.',
   'Add a hospital profile, unit, equipment item, or medical service before submitting information for review.': 'أضف ملفًا للمستشفى أو وحدة أو معدة أو خدمة طبية قبل إرسال المعلومات للمراجعة.',
   'Hospital information review statuses': 'حالات مراجعة معلومات المستشفى',
@@ -1042,14 +1042,448 @@ const hospitalArabic = {
   'changes requested': 'مطلوب إجراء تعديلات',
 }
 
+const catalogArabic = {
+  'Doctor': 'طبيب',
+  'Doctors': 'الأطباء',
+  'Doctor directory': 'دليل الأطباء',
+  'Doctor summary': 'ملخص الأطباء',
+  'Manage the doctors displayed in the DANNA mobile directory.': 'أدر الأطباء الظاهرين في دليل DANNA على تطبيق الهاتف.',
+  'Add doctor': 'إضافة طبيب',
+  'Add a new doctor': 'إضافة طبيب جديد',
+  'Edit doctor': 'تعديل الطبيب',
+  'Save doctor': 'حفظ الطبيب',
+  'Create doctor': 'إنشاء طبيب',
+  'Delete doctor': 'حذف الطبيب',
+  'Delete doctor?': 'حذف الطبيب؟',
+  'Total doctors': 'إجمالي الأطباء',
+  'Active doctors': 'الأطباء النشطون',
+  'Medical specialties': 'التخصصات الطبية',
+  'Search, filter, and maintain every doctor record.': 'ابحث وصفِّ وحدِّث كل سجل طبيب.',
+  'Search doctors by name': 'ابحث عن الأطباء بالاسم',
+  '{count} doctors': '{count} أطباء',
+  'Filter by specialty': 'التصفية حسب التخصص',
+  'All specialties': 'كل التخصصات',
+  'All statuses': 'كل الحالات',
+  'Doctor profile image preview': 'معاينة صورة الطبيب',
+  'Doctor details are saved to the DANNA database and shown in the mobile directory when active.': 'تُحفظ بيانات الطبيب في قاعدة بيانات DANNA وتظهر في دليل الهاتف عند تفعيله.',
+  'Full name': 'الاسم الكامل',
+  'Full name is required.': 'الاسم الكامل مطلوب.',
+  'Medical specialty': 'التخصص الطبي',
+  'Specialty': 'التخصص',
+  'Medical specialty is required.': 'التخصص الطبي مطلوب.',
+  'Associated hospital (optional)': 'المستشفى التابع (اختياري)',
+  'No hospital association': 'دون ارتباط بمستشفى',
+  'Phone number': 'رقم الهاتف',
+  'Academic qualifications and experience': 'المؤهلات الأكاديمية والخبرة',
+  'Professional biography': 'السيرة المهنية',
+  'Profile image': 'صورة الملف',
+  'No qualifications added': 'لم تُضف مؤهلات',
+  'Not associated': 'غير مرتبط',
+  'Active doctor': 'طبيب نشط',
+  'Active doctors are visible in the mobile directory.': 'يظهر الأطباء النشطون في دليل الهاتف.',
+  'Doctor activated.': 'تم تفعيل الطبيب.',
+  'Doctor deactivated.': 'تم إيقاف تفعيل الطبيب.',
+  'Doctor created.': 'تم إنشاء الطبيب.',
+  'Doctor updated.': 'تم تحديث الطبيب.',
+  'Doctor deleted.': 'تم حذف الطبيب.',
+  'The doctor could not be saved.': 'تعذّر حفظ الطبيب.',
+  'The doctor status could not be updated.': 'تعذّر تحديث حالة الطبيب.',
+  'The doctor could not be deleted.': 'تعذّر حذف الطبيب.',
+  'Doctors could not be loaded.': 'تعذّر تحميل الأطباء.',
+  'The server returned an invalid doctor list.': 'أعاد الخادم قائمة أطباء غير صالحة.',
+  'No doctors found': 'لم يتم العثور على أطباء',
+  'No doctors match the current filters.': 'لا يوجد أطباء يطابقون عوامل التصفية الحالية.',
+  'Add your first doctor to build the directory.': 'أضف أول طبيب لبناء الدليل.',
+  'Try another search or filter.': 'جرّب بحثًا أو تصفية أخرى.',
+  'Deactivate': 'إيقاف التفعيل',
+  'Activate': 'تفعيل',
+
+  'Store': 'المتجر',
+  'Store summary': 'ملخص المتجر',
+  'Manage the product catalog, inventory, pricing, and categories for the DANNA store.': 'أدر كتالوج المنتجات والمخزون والأسعار والفئات لمتجر DANNA.',
+  'Add product': 'إضافة منتج',
+  'Add category': 'إضافة فئة',
+  'Add a new product': 'إضافة منتج جديد',
+  'Edit product': 'تعديل المنتج',
+  'Save product': 'حفظ المنتج',
+  'Create product': 'إنشاء منتج',
+  'Delete product': 'حذف المنتج',
+  'Delete product?': 'حذف المنتج؟',
+  'Edit category': 'تعديل الفئة',
+  'Save category': 'حفظ الفئة',
+  'Create category': 'إنشاء فئة',
+  'Delete category': 'حذف الفئة',
+  'Delete category?': 'حذف الفئة؟',
+  'Total products': 'إجمالي المنتجات',
+  'Visible products': 'المنتجات الظاهرة',
+  'Unavailable products': 'المنتجات غير المتاحة',
+  'Categories': 'الفئات',
+  'Product catalog': 'كتالوج المنتجات',
+  'Product categories': 'فئات المنتجات',
+  'Search, filter, and update every product in the store.': 'ابحث وصفِّ وحدِّث كل منتج في المتجر.',
+  'Search products by name': 'ابحث عن المنتجات بالاسم',
+  '{count} products': '{count} منتجات',
+  'Filter by category': 'التصفية حسب الفئة',
+  'All categories': 'كل الفئات',
+  'Filter by availability': 'التصفية حسب التوفر',
+  'All availability': 'كل حالات التوفر',
+  'Available': 'متاح',
+  'Unavailable': 'غير متاح',
+  'Filter by visibility': 'التصفية حسب الظهور',
+  'All visibility': 'كل حالات الظهور',
+  'Visible': 'ظاهر',
+  'Hidden': 'مخفي',
+  'Category': 'الفئة',
+  'Price': 'السعر',
+  'Stock': 'المخزون',
+  'Availability': 'التوفر',
+  'Visibility': 'الظهور',
+  'Product': 'المنتج',
+  'Products': 'المنتجات',
+  'No products found': 'لم يتم العثور على منتجات',
+  'No products match the current filters.': 'لا توجد منتجات تطابق عوامل التصفية الحالية.',
+  'Add a category, then add your first product.': 'أضف فئة ثم أضف أول منتج.',
+  'No description added': 'لم يُضف وصف',
+  'Uncategorized': 'دون فئة',
+  'Product name': 'اسم المنتج',
+  'Product description': 'وصف المنتج',
+  'Product image': 'صورة المنتج',
+  'Product image preview': 'معاينة صورة المنتج',
+  'Price (EGP)': 'السعر (ج.م)',
+  'Stock quantity': 'الكمية في المخزون',
+  'Available for purchase': 'متاح للشراء',
+  'Visible in the store': 'ظاهر في المتجر',
+  'Unavailable products remain in the catalog but cannot be purchased.': 'تبقى المنتجات غير المتاحة في الكتالوج لكن لا يمكن شراؤها.',
+  'Hidden products are kept in the database but removed from the storefront.': 'تبقى المنتجات المخفية في قاعدة البيانات لكن تُزال من واجهة المتجر.',
+  'Product information is saved to the DANNA database and shown in the store when visible.': 'تُحفظ معلومات المنتج في قاعدة بيانات DANNA وتظهر في المتجر عند جعله ظاهرًا.',
+  'Use categories to organize products in the store.': 'استخدم الفئات لتنظيم منتجات المتجر.',
+  'Category name': 'اسم الفئة',
+  'Category description': 'وصف الفئة',
+  'Categories organize the store. A category can only be deleted when no products use it.': 'تنظّم الفئات المتجر. لا يمكن حذف فئة إلا عندما لا تستخدمها أي منتجات.',
+  'No categories yet': 'لا توجد فئات بعد',
+  'Add a category before creating products.': 'أضف فئة قبل إنشاء المنتجات.',
+  'Delete the products in this category first.': 'احذف منتجات هذه الفئة أولًا.',
+  'Mark available': 'تعيين كمتاح',
+  'Mark unavailable': 'تعيين كغير متاح',
+  'Show in store': 'إظهار في المتجر',
+  'Hide from store': 'إخفاء من المتجر',
+  'Choose a category': 'اختر فئة',
+  'Choose a category.': 'اختر فئة.',
+  'Product name is required.': 'اسم المنتج مطلوب.',
+  'Enter a valid price.': 'أدخل سعرًا صالحًا.',
+  'Enter a valid stock quantity.': 'أدخل كمية مخزون صالحة.',
+  'Category name is required.': 'اسم الفئة مطلوب.',
+  'Product created.': 'تم إنشاء المنتج.',
+  'Product updated.': 'تم تحديث المنتج.',
+  'Product deleted.': 'تم حذف المنتج.',
+  'Product category created.': 'تم إنشاء فئة المنتج.',
+  'Product category updated.': 'تم تحديث فئة المنتج.',
+  'Product category deleted.': 'تم حذف فئة المنتج.',
+  'Product marked available.': 'تم تعيين المنتج كمتاح.',
+  'Product marked unavailable.': 'تم تعيين المنتج كغير متاح.',
+  'Product shown in the store.': 'تم إظهار المنتج في المتجر.',
+  'Product hidden from the store.': 'تم إخفاء المنتج من المتجر.',
+  'The product could not be saved.': 'تعذّر حفظ المنتج.',
+  'The product category could not be saved.': 'تعذّر حفظ فئة المنتج.',
+  'The product status could not be updated.': 'تعذّر تحديث حالة المنتج.',
+  'The product could not be deleted.': 'تعذّر حذف المنتج.',
+  'The product category could not be deleted.': 'تعذّر حذف فئة المنتج.',
+  'Store data could not be loaded.': 'تعذّر تحميل بيانات المتجر.',
+  'The server returned incomplete store data.': 'أعاد الخادم بيانات متجر غير مكتملة.',
+  'This category cannot be deleted while products are assigned to it.': 'لا يمكن حذف هذه الفئة بينما توجد منتجات مرتبطة بها.',
+  'Provide an availability or visibility status.': 'حدّد حالة التوفر أو الظهور.',
+
+  'DANNA ADMINISTRATION': 'إدارة DANNA',
+  'EDIT RECORD': 'تعديل سجل',
+  'NEW RECORD': 'سجل جديد',
+  'Email address': 'البريد الإلكتروني',
+  'Contact': 'التواصل',
+  'Created': 'تاريخ الإنشاء',
+  'Description': 'الوصف',
+  'Status': 'الحالة',
+  'Inactive': 'غير نشط',
+  'Actions': 'الإجراءات',
+  'Delete': 'حذف',
+  'Edit': 'تعديل',
+  'Edit {name}': 'تعديل {name}',
+  'Delete {name}': 'حذف {name}',
+  'Close': 'إغلاق',
+  'Retry': 'إعادة المحاولة',
+  'Clear search': 'مسح البحث',
+  'Filter by status': 'التصفية حسب الحالة',
+  'Cancel': 'إلغاء',
+  'Saving…': 'جارٍ الحفظ…',
+  'Deleting…': 'جارٍ الحذف…',
+  'Updating…': 'جارٍ التحديث…',
+  'Review the highlighted fields and try again.': 'راجع الحقول المحددة وحاول مرة أخرى.',
+  'Upload a JPEG, PNG, or WebP image up to 2 MB.': 'ارفع صورة JPEG أو PNG أو WebP بحجم لا يزيد على 2 ميجابايت.',
+  'Upload a JPEG, PNG, or WebP image.': 'ارفع صورة JPEG أو PNG أو WebP.',
+  'The image must not be larger than 2 MB.': 'يجب ألا يزيد حجم الصورة على 2 ميجابايت.',
+  'Remove current image': 'إزالة الصورة الحالية',
+  'The current image will be removed when you save.': 'ستُزال الصورة الحالية عند الحفظ.',
+  'Are you sure you want to delete {name}? This action cannot be undone.': 'هل أنت متأكد من حذف {name}؟ لا يمكن التراجع عن هذا الإجراء.',
+}
+
+const completenessArabic = {
+  // Brand and account labels
+  'DANNA · Neonatal Care': 'DANNA · رعاية حديثي الولادة',
+  'DANNA · Neonatal Care Management': 'DANNA · إدارة رعاية حديثي الولادة',
+  'Hospital account': 'حساب المستشفى',
+  'Hospital registration': 'تسجيل المستشفى',
+  'Registered': 'مسجّل',
+  'Account approval': 'اعتماد الحساب',
+  'Account Activation': 'تفعيل الحساب',
+
+  // API and frontend errors
+  'The CSRF cookie was not set. Check the frontend and backend hostnames and cookie settings.': 'لم يتم تعيين ملف تعريف ارتباط CSRF. تحقق من أسماء المضيفين في الواجهة والخادم وإعدادات ملفات تعريف الارتباط.',
+  'The secure request token is missing. Refresh the page and try again.': 'رمز الطلب الآمن مفقود. حدّث الصفحة ثم حاول مجددًا.',
+  'The server returned an invalid response.': 'أعاد الخادم استجابة غير صالحة.',
+  'Could not initialize the secure login session.': 'تعذّر تهيئة جلسة تسجيل الدخول الآمنة.',
+  'The request could not be completed.': 'تعذّر إكمال الطلب.',
+  'Your session expired. Sign in again to continue.': 'انتهت صلاحية جلستك. سجّل الدخول مجددًا للمتابعة.',
+  'Could not connect to the Laravel API. Check that the backend is running and the API URL is correct.': 'تعذّر الاتصال بواجهة Laravel API. تحقق من تشغيل الخادم الخلفي وصحة عنوان API.',
+  'Contact DANNA support or restore mail delivery before trying again.': 'تواصل مع دعم DANNA أو أعد تفعيل خدمة البريد قبل المحاولة مرة أخرى.',
+  'useAuth must be used within an AuthProvider.': 'يجب استخدام useAuth داخل AuthProvider.',
+  'This invitation could not be accepted.': 'تعذّر قبول هذه الدعوة.',
+  'Your account does not have permission to access hospitals.': 'لا يملك حسابك إذنًا للوصول إلى المستشفيات.',
+  'An unexpected error occurred while contacting the API.': 'حدث خطأ غير متوقع أثناء التواصل مع API.',
+
+  // Shared review and data states
+  'The server returned an invalid review queue.': 'أعاد الخادم قائمة مراجعة غير صالحة.',
+  'Review submissions could not be loaded.': 'تعذّر تحميل طلبات المراجعة.',
+  'Review history could not be loaded.': 'تعذّر تحميل سجل المراجعة.',
+  'Review decision recorded.': 'تم تسجيل قرار المراجعة.',
+  'The review decision contains invalid information.': 'يحتوي قرار المراجعة على معلومات غير صالحة.',
+  'The review decision could not be saved.': 'تعذّر حفظ قرار المراجعة.',
+  'Data type': 'نوع البيانات',
+  'Review status': 'حالة المراجعة',
+  'Reason for requesting changes': 'سبب طلب التغييرات',
+  'Reason for changes to {name}': 'سبب التغييرات المطلوبة لـ {name}',
+  'Request changes': 'طلب تغييرات',
+  'Approve for possible publication': 'الموافقة للنشر المحتمل',
+  'Filter review submissions': 'تصفية طلبات المراجعة',
+  'Review submissions': 'طلبات المراجعة',
+  'No hospital information has been submitted for review.': 'لم تُقدَّم أي معلومات مستشفى للمراجعة.',
+  'No submissions match these filters.': 'لا توجد طلبات مطابقة لعوامل التصفية هذه.',
+  'Hide review history': 'إخفاء سجل المراجعة',
+  'Show review history': 'عرض سجل المراجعة',
+  'Reviewed by {name}': 'راجعه {name}',
+  'The server returned an invalid review-status list.': 'أعاد الخادم قائمة حالات مراجعة غير صالحة.',
+  'The server returned an invalid user-status history.': 'أعاد الخادم سجلًا غير صالح لحالة المستخدم.',
+
+  // Hospital requests
+  'Hospital requests could not be loaded.': 'تعذّر تحميل طلبات المستشفيات.',
+  'The server returned an invalid hospital request list.': 'أعاد الخادم قائمة طلبات مستشفى غير صالحة.',
+  'Approve {hospital} and activate its pending Hospital Admin account?': 'هل تريد الموافقة على {hospital} وتفعيل حساب مسؤول المستشفى المعلّق؟',
+  'Loading requests…': 'جارٍ تحميل الطلبات…',
+  'Requests unavailable': 'الطلبات غير متاحة',
+
+  // Incubator booking requests
+  'Incubator Bookings': 'حجوزات الحاضنات',
+  'Hospital workspace / Incubator bookings': 'مساحة عمل المستشفى / حجوزات الحاضنات',
+  'Incubator bookings': 'حجوزات الحاضنات',
+  'Review customer requests to reserve an incubator at your hospital.': 'راجع طلبات العملاء لحجز حاضنة في مستشفاك.',
+  'Booking requests': 'طلبات الحجز',
+  '{count} booking request': '{count} طلب حجز',
+  '{count} booking requests': '{count} طلبات حجز',
+  'Loading booking requests…': 'جارٍ تحميل طلبات الحجز…',
+  'Bookings unavailable': 'تعذّر تحميل الحجوزات',
+  'No booking requests yet': 'لا توجد طلبات حجز بعد',
+  'Customer requests for your incubator units will appear here.': 'ستظهر هنا طلبات العملاء الخاصة بوحدات الحضانة في مستشفاك.',
+  'Customer': 'العميل',
+  'Notes': 'ملاحظات',
+  'Preferred date': 'التاريخ المفضل',
+  'Received': 'تاريخ الاستلام',
+  'Pending confirmation': 'بانتظار تأكيد المستشفى',
+  'The server returned an invalid booking request list.': 'أعاد الخادم قائمة طلبات حجز غير صالحة.',
+  'Booking requests could not be loaded.': 'تعذّر تحميل طلبات الحجز.',
+  'Booking request submitted.': 'تم إرسال طلب الحجز.',
+  'This incubator unit is not currently accepting booking requests.': 'لا تستقبل وحدة الحضانة هذه طلبات حجز حاليًا.',
+
+  // Hospital lifecycle and account management
+  'The server returned an invalid hospitals list.': 'أعاد الخادم قائمة مستشفيات غير صالحة.',
+  'The server did not return the updated hospital record.': 'لم يُعد الخادم سجل المستشفى المحدّث.',
+  'Hospital information updated.': 'تم تحديث معلومات المستشفى.',
+  'Hospital account suspended.': 'تم تعليق حساب المستشفى.',
+  'Hospital account reactivated.': 'تمت إعادة تفعيل حساب المستشفى.',
+  'Hospital account reactivated. Previously active accounts were restored.': 'تمت إعادة تفعيل حساب المستشفى. تمت استعادة الحسابات النشطة سابقًا.',
+  'The server returned an invalid lifecycle history.': 'أعاد الخادم سجلًا غير صالح لدورة حياة الحساب.',
+  'The server returned an invalid user account list.': 'أعاد الخادم قائمة حسابات مستخدمين غير صالحة.',
+  'Workspace / Hospitals': 'مساحة العمل / المستشفيات',
+  'Hospital Management': 'إدارة المستشفيات',
+  'View registered hospitals and manage approved accounts.': 'عرض المستشفيات المسجلة وإدارة الحسابات المعتمدة.',
+  'View and update information for your approved hospital.': 'عرض وتحديث معلومات مستشفاك المعتمد.',
+  'View the hospital information available to your staff account.': 'عرض معلومات المستشفى المتاحة لحساب الطاقم الخاص بك.',
+  'Monitor hospital account status.': 'راقب حالة حسابات المستشفيات.',
+  'Changes apply only to your hospital.': 'تنطبق التغييرات على مستشفاك فقط.',
+  'Hospital registration requests can be reviewed from the requests page.': 'يمكن مراجعة طلبات تسجيل المستشفيات من صفحة الطلبات.',
+  'Hospital records are scoped to your account and protected by the server.': 'سجلات المستشفيات مقصورة على حسابك ومحمية من الخادم.',
+  'Update hospital information': 'تحديث معلومات المستشفى',
+  'Only your hospital account can update these details.': 'يمكن لحساب مستشفاك فقط تحديث هذه التفاصيل.',
+  'Hospital name *': 'اسم المستشفى *',
+  'City *': 'المدينة *',
+  'Enter hospital name': 'أدخل اسم المستشفى',
+  'Enter city': 'أدخل المدينة',
+  'Enter contact number': 'أدخل رقم التواصل',
+  'Hospital profile changes are restricted to Hospital Admins. You can view the hospital details below.': 'تعديلات ملف المستشفى مقصورة على مسؤولي المستشفى. يمكنك عرض تفاصيل المستشفى أدناه.',
+  'Registered hospitals': 'المستشفيات المسجلة',
+  'Loading hospital records…': 'جارٍ تحميل سجلات المستشفيات…',
+  'Hospital records are unavailable': 'سجلات المستشفيات غير متاحة',
+  'Search database hospital records by name or city.': 'ابحث في سجلات المستشفيات في قاعدة البيانات بالاسم أو المدينة.',
+  'Search hospitals': 'البحث في المستشفيات',
+  'Search by name or city...': 'ابحث بالاسم أو المدينة...',
+  'Hospitals could not be loaded': 'تعذّر تحميل المستشفيات',
+  'Retry after resolving the API connection or authentication issue.': 'أعد المحاولة بعد حل مشكلة اتصال API أو المصادقة.',
+  'No matching hospitals': 'لا توجد مستشفيات مطابقة',
+  'No hospitals registered yet': 'لم تُسجَّل مستشفيات بعد',
+  'Try another name or city, or clear your search.': 'جرّب اسمًا أو مدينة أخرى، أو امسح البحث.',
+  'No hospital records are currently stored in the database.': 'لا توجد حاليًا سجلات مستشفيات مخزّنة في قاعدة البيانات.',
+  'Decision history': 'سجل القرارات',
+  'User accounts': 'حسابات المستخدمين',
+  'Confirm suspension': 'تأكيد التعليق',
+  'Confirm activation': 'تأكيد التفعيل',
+  'Suspension blocks hospital access but preserves its records. Previously active accounts can be restored on reactivation.': 'التعليق يمنع وصول المستشفى لكنه يحافظ على سجلاته. يمكن استعادة الحسابات النشطة سابقًا عند إعادة التفعيل.',
+  'Only suspended Hospital Admin and Hospital Staff accounts at an approved hospital can be manually activated. Every activation requires a reason and is recorded in the audit history.': 'لا يمكن تفعيل سوى حسابات مسؤول المستشفى وطاقم المستشفى المعلّقة في مستشفى معتمد يدويًا. يتطلب كل تفعيل سببًا ويُسجَّل في سجل التدقيق.',
+  'Loading eligible user accounts…': 'جارٍ تحميل حسابات المستخدمين المؤهلة…',
+  'Reason for manual activation': 'سبب التفعيل اليدوي',
+  'No suspended Hospital Admin or Hospital Staff accounts are awaiting manual activation.': 'لا توجد حسابات معلّقة لمسؤول مستشفى أو طاقم مستشفى بانتظار التفعيل اليدوي.',
+  'Activate account': 'تفعيل الحساب',
+  'Loading decision history…': 'جارٍ تحميل سجل القرارات…',
+  'Former administrator': 'مسؤول سابق',
+  'Reactivate {name}? Only accounts active before suspension will be restored.': 'هل تريد إعادة تفعيل {name}؟ سيتم استعادة الحسابات النشطة قبل التعليق فقط.',
+  "Activate {name}'s account for {hospital}?": 'هل تريد تفعيل حساب {name} لدى {hospital}؟',
+  "{name}'s account was activated and the event was recorded.": 'تم تفعيل حساب {name} وتسجيل الحدث.',
+  'Suspend {name}': 'تعليق {name}',
+  '{name} user accounts': 'حسابات المستخدمين لدى {name}',
+  'Activating': 'جارٍ تفعيل',
+  '{name} decision history': 'سجل قرارات {name}',
+  '{count} hospital displayed': '{count} مستشفى معروض',
+  '{count} hospitals displayed': '{count} مستشفيات معروضة',
+  'Back': 'رجوع',
+
+  // Lifecycle status and action labels
+  'Pending Review': 'قيد المراجعة',
+  'Manual Activation': 'تفعيل يدوي',
+  'Approval': 'موافقة',
+  'Rejection': 'رفض',
+  'Suspension': 'تعليق',
+  'Reactivation': 'إعادة تفعيل',
+  'Resubmission': 'إعادة إرسال',
+  'pending': 'قيد الانتظار',
+  'approved': 'معتمد',
+  'active': 'نشط',
+  'inactive': 'غير نشط',
+  'not submitted': 'لم يُقدَّم',
+
+  // Hospital profile
+  'Loading hospital profile…': 'جارٍ تحميل ملف المستشفى…',
+  'HOSPITAL PROFILE': 'ملف المستشفى',
+  'JPEG, PNG, or WebP; maximum 2 MB.': 'JPEG أو PNG أو WebP؛ بحد أقصى 2 ميجابايت.',
+  'Remove current logo': 'إزالة الشعار الحالي',
+  'Latitude (optional)': 'خط العرض (اختياري)',
+  'Longitude (optional)': 'خط الطول (اختياري)',
+  'e.g. 30.4660000': 'مثال: 30.4660000',
+  'e.g. 31.1850000': 'مثال: 31.1850000',
+  'Families use this location to find the nearest hospital. For the most accurate result, press the button while you are inside the hospital.': 'تستخدم العائلات هذا الموقع للعثور على أقرب مستشفى. للحصول على أدق نتيجة، اضغط الزر أثناء وجودك داخل المستشفى.',
+  'Medical specialties (optional)': 'التخصصات الطبية (اختياري)',
+  'Services (optional)': 'الخدمات (اختياري)',
+  'Location': 'الموقع',
+  'Open location map': 'فتح خريطة الموقع',
+  'Coordinates': 'الإحداثيات',
+  'Profile information': 'معلومات الملف',
+  'Established': 'سنة التأسيس',
+  'Specialties': 'التخصصات',
+  'Detecting location…': 'جارٍ تحديد الموقع…',
+  'Use my current location': 'استخدام موقعي الحالي',
+  'This browser does not support location. Please enter the coordinates manually.': 'هذا المتصفح لا يدعم تحديد الموقع. يرجى إدخال الإحداثيات يدويًا.',
+  'Location detected. Check the numbers, then press Save profile.': 'تم تحديد الموقع. تحقق من الأرقام ثم اضغط حفظ الملف.',
+  'Location permission was denied. Allow location access in the browser, or enter the coordinates manually.': 'تم رفض إذن الموقع. اسمح بالوصول إلى الموقع في المتصفح أو أدخل الإحداثيات يدويًا.',
+  'Your location could not be detected. Please try again or enter the coordinates manually.': 'تعذّر تحديد موقعك. حاول مرة أخرى أو أدخل الإحداثيات يدويًا.',
+  'Enter both latitude and longitude, or leave both empty.': 'أدخل خط العرض وخط الطول معًا، أو اتركهما فارغين.',
+  'Latitude must be a number between -90 and 90.': 'يجب أن يكون خط العرض رقمًا بين -90 و90.',
+  'Longitude must be a number between -180 and 180.': 'يجب أن يكون خط الطول رقمًا بين -180 و180.',
+
+  // Doctors, store, equipment and counts
+  'Neonatology': 'طب حديثي الولادة',
+  'Pediatrics': 'طب الأطفال',
+  'Pediatric Surgery': 'جراحة الأطفال',
+  'Obstetrics and Gynecology': 'النساء والتوليد',
+  'Pediatric Cardiology': 'طب قلب الأطفال',
+  'Pediatric Neurology': 'طب أعصاب الأطفال',
+  'Pediatric Pulmonology': 'طب رئة الأطفال',
+  'Pediatric Nutrition': 'تغذية الأطفال',
+  'Lactation Consulting': 'استشارات الرضاعة',
+  'Activate {name}': 'تفعيل {name}',
+  '{count} records': '{count} سجلات',
+  'Unit name': 'اسم الوحدة',
+  'SYSTEM MESSAGE': 'رسالة النظام',
+
+  // Backend API messages
+  'The doctor profile image could not be stored.': 'تعذّر تخزين صورة ملف الطبيب.',
+  'Product status updated.': 'تم تحديث حالة المنتج.',
+  'The product image could not be stored.': 'تعذّر تخزين صورة المنتج.',
+  'The reason must contain at least 5 non-padding characters.': 'يجب أن يحتوي السبب على 5 أحرف فعلية على الأقل.',
+  'The hospital information changed after submission. Request changes so the hospital can submit the updated version.': 'تغيّرت معلومات المستشفى بعد الإرسال. اطلب تغييرات حتى يتمكن المستشفى من تقديم النسخة المحدّثة.',
+  'The submitted hospital record no longer exists and cannot be approved.': 'لم يعد سجل المستشفى المقدّم موجودًا ولا يمكن اعتماده.',
+  'Only submissions awaiting review can be decided.': 'لا يمكن اتخاذ قرار إلا بشأن الطلبات التي تنتظر المراجعة.',
+  'Information approved for possible publication.': 'تمت الموافقة على المعلومات للنشر المحتمل.',
+  'Changes requested from the hospital.': 'تم طلب تغييرات من المستشفى.',
+  'Hospital registration submitted for review.': 'تم تقديم تسجيل المستشفى للمراجعة.',
+  'The hospital profile image could not be stored.': 'تعذّر تخزين صورة ملف المستشفى.',
+  'The hospital must be approved before its users can be manually activated.': 'يجب اعتماد المستشفى قبل تفعيل مستخدميه يدويًا.',
+  'Only hospital_admin and hospital_staff accounts can be activated through this endpoint.': 'لا يمكن تفعيل سوى حسابات hospital_admin وhospital_staff عبر هذه النقطة.',
+  'Only suspended accounts can be activated.': 'لا يمكن تفعيل سوى الحسابات المعلّقة.',
+  'The account status changed before this action could be completed.': 'تغيّرت حالة الحساب قبل إتمام هذا الإجراء.',
+  'Equipment record updated.': 'تم تحديث سجل المعدات.',
+  'Individually tracked equipment must have a quantity of 1.': 'يجب أن تكون كمية المعدات المتتبَّعة فرديًا 1.',
+  'This action is not authorized.': 'هذا الإجراء غير مخوّل.',
+  'Only hospital users can view their hospital staff.': 'يمكن لمستخدمي المستشفى فقط عرض طاقم مستشفاهم.',
+  'Staff invitations cannot be sent until a non-logging mail transport is configured.': 'لا يمكن إرسال دعوات الطاقم حتى يتم تكوين وسيلة بريد لا تكتب الرسائل في السجلات.',
+  'This email address is already associated with an account.': 'هذا البريد الإلكتروني مرتبط بالفعل بحساب.',
+  'An active invitation already exists for this email address.': 'توجد دعوة نشطة بالفعل لهذا البريد الإلكتروني.',
+  'Staff invitation email could not be sent.': 'تعذّر إرسال بريد دعوة الطاقم.',
+  'The invitation was saved, but the email could not be sent.': 'تم حفظ الدعوة، لكن تعذّر إرسال البريد.',
+  'Contact DANNA support or restore mail delivery before trying again.': 'تواصل مع دعم DANNA أو استعد إرسال البريد قبل المحاولة مجددًا.',
+  'Contact DHANA support or restore mail delivery before trying again.': 'تواصل مع دعم DANNA أو استعد إرسال البريد قبل المحاولة مجددًا.',
+  'Only active staff accounts can be deactivated.': 'لا يمكن تعطيل سوى حسابات الطاقم النشطة.',
+  'Staff account deactivated.': 'تم تعطيل حساب الطاقم.',
+  'Only deactivated staff accounts can be reactivated.': 'لا يمكن إعادة تفعيل سوى حسابات الطاقم المعطّلة.',
+  'Staff account reactivated.': 'تمت إعادة تفعيل حساب الطاقم.',
+  'This invitation is invalid, expired, or has already been used.': 'هذه الدعوة غير صالحة أو منتهية أو سبق استخدامها.',
+  'This hospital cannot currently accept staff invitations.': 'لا يمكن لهذا المستشفى قبول دعوات الطاقم حاليًا.',
+  'Invitation accepted. You can now sign in.': 'تم قبول الدعوة. يمكنك الآن تسجيل الدخول.',
+  'Only hospital administrators can manage staff.': 'يمكن لمسؤولي المستشفى فقط إدارة الطاقم.',
+  'Incubator availability record created.': 'تم إنشاء سجل توافر الحاضنات.',
+  'Incubator availability record updated.': 'تم تحديث سجل توافر الحاضنات.',
+  'Available capacity cannot exceed total capacity.': 'لا يمكن أن تتجاوز السعة المتاحة السعة الإجمالية.',
+  'Medical service created.': 'تم إنشاء الخدمة الطبية.',
+  'Medical service updated.': 'تم تحديث الخدمة الطبية.',
+  'The current password is incorrect.': 'كلمة المرور الحالية غير صحيحة.',
+  'This account is not active.': 'هذا الحساب غير نشط.',
+  'This account is not authorized.': 'هذا الحساب غير مخوّل.',
+  'This hospital administrator cannot resubmit the registration.': 'لا يمكن لمسؤول المستشفى هذا إعادة إرسال التسجيل.',
+  'Hospital must be approved before this action.': 'يجب أن يكون المستشفى معتمدًا قبل هذا الإجراء.',
+  'Hospital must be suspended before this action.': 'يجب أن يكون المستشفى معلّقًا قبل هذا الإجراء.',
+  'Hospital must be rejected before this action.': 'يجب أن يكون المستشفى مرفوضًا قبل هذا الإجراء.',
+  'Hospital must be pending_review before this action.': 'يجب أن يكون المستشفى قيد المراجعة قبل هذا الإجراء.',
+  'The hospital status changed before this action could be completed. Refresh and try again.': 'تغيّرت حالة المستشفى قبل إتمام هذا الإجراء. حدّث الصفحة ثم حاول مجددًا.',
+}
+
 const translations = {
   ...arabic,
   ...supplementalArabic,
   ...dashboardArabic,
   ...usersArabic,
   ...hospitalArabic,
+  ...catalogArabic,
+  ...completenessArabic,
 }
+const reverseTranslations = Object.fromEntries(
+  Object.entries(translations).map(([english, translated]) => [translated, english])
+)
 const attributeNames = ['aria-label', 'placeholder', 'title', 'alt']
+const localizedTextSources = new WeakMap()
+const localizedAttributeSources = new WeakMap()
 
 function translateTemplate(value, map) {
   for (const [source, translated] of Object.entries(map)) {
@@ -1070,19 +1504,31 @@ function translateTemplate(value, map) {
 }
 
 const validationFieldLabels = {
+  account: 'الحساب',
   address: 'العنوان',
+  contact_name: 'اسم جهة الاتصال',
   asset_label: 'رمز الأصل',
   available_capacity: 'السعة المتاحة',
+  biography: 'السيرة المهنية',
   category: 'الفئة',
   city: 'المدينة',
   contact_email: 'بريد التواصل',
   current_password: 'كلمة المرور الحالية',
+  description: 'الوصف',
   detailed_description: 'الوصف التفصيلي',
   email: 'البريد الإلكتروني',
   establishment_year: 'سنة التأسيس',
   governorate: 'المحافظة',
+  hospital: 'المستشفى',
+  hospital_id: 'المستشفى',
+  image: 'الصورة',
   incubator_unit_id: 'وحدة الحضانة',
+  is_active: 'حالة التفعيل',
+  is_available: 'التوفر',
+  is_visible: 'الظهور',
+  latitude: 'خط العرض',
   location_url: 'رابط الموقع',
+  longitude: 'خط الطول',
   logo: 'الشعار',
   name: 'الاسم',
   notes: 'الملاحظات',
@@ -1092,12 +1538,20 @@ const validationFieldLabels = {
   password: 'كلمة المرور',
   password_confirmation: 'تأكيد كلمة المرور',
   phone: 'الهاتف',
+  price: 'السعر',
+  product_category_id: 'فئة المنتج',
+  qualifications: 'المؤهلات',
   quantity: 'الكمية',
+  reason: 'السبب',
   service_status: 'حالة الخدمة',
   services: 'الخدمات',
   short_description: 'الوصف المختصر',
+  specialty: 'التخصص الطبي',
   specialties: 'التخصصات الطبية',
+  status: 'الحالة',
+  stock_quantity: 'الكمية في المخزون',
   total_capacity: 'السعة الإجمالية',
+  user: 'المستخدم',
   tracking_mode: 'طريقة المتابعة',
   website_url: 'رابط الموقع الإلكتروني',
   working_hours: 'ساعات العمل',
@@ -1122,6 +1576,14 @@ function translateValidationMessage(value, language) {
     if (match) return `يجب ألا يقل حقل ${fieldLabel(match[1].split('.').pop())} عن ${match[2]} حرفًا.`
     match = value.match(/^The ([\w.]+) field must not be greater than (\d+) characters?\.$/)
     if (match) return `يجب ألا يزيد حقل ${fieldLabel(match[1].split('.').pop())} على ${match[2]} حرفًا.`
+    match = value.match(/^The ([\w.]+) field must be at least (\d+(?:\.\d+)?)\.$/)
+    if (match) return `يجب ألا تقل قيمة حقل ${fieldLabel(match[1].split('.').pop())} عن ${match[2]}.`
+    match = value.match(/^The ([\w.]+) field must not be greater than (\d+(?:\.\d+)?)\.$/)
+    if (match) return `يجب ألا تزيد قيمة حقل ${fieldLabel(match[1].split('.').pop())} على ${match[2]}.`
+    match = value.match(/^The ([\w.]+) field must be true or false\.$/)
+    if (match) return `يجب أن تكون قيمة حقل ${fieldLabel(match[1].split('.').pop())} صحيحة أو خاطئة.`
+    match = value.match(/^The ([\w.]+) has already been taken\.$/)
+    if (match) return `قيمة حقل ${fieldLabel(match[1].split('.').pop())} مستخدمة بالفعل.`
     match = value.match(/^The ([\w.]+) field must be a valid email address\.$/)
     if (match) return `يجب إدخال بريد إلكتروني صالح في حقل ${fieldLabel(match[1].split('.').pop())}.`
     match = value.match(/^The ([\w.]+) field must be a valid URL\.$/)
@@ -1134,6 +1596,26 @@ function translateValidationMessage(value, language) {
     if (match) return `القيمة المحددة في حقل ${fieldLabel(match[1].split('.').pop())} غير صالحة.`
     match = value.match(/^The ([\w.]+) field confirmation does not match\.$/)
     if (match) return `تأكيد حقل ${fieldLabel(match[1].split('.').pop())} غير متطابق.`
+    match = value.match(/^The ([\w.]+) field is required when ([\w.]+) is not present\.$/)
+    if (match) return `حقل ${fieldLabel(match[1].split('.').pop())} مطلوب عند عدم إدخال ${fieldLabel(match[2].split('.').pop())}.`
+    match = value.match(/^The ([\w.]+) field is required when ([\w.]+) is present\.$/)
+    if (match) return `حقل ${fieldLabel(match[1].split('.').pop())} مطلوب عند إدخال ${fieldLabel(match[2].split('.').pop())}.`
+    match = value.match(/^The ([\w.]+) must be an image\.$/)
+    if (match) return `يجب أن يكون حقل ${fieldLabel(match[1].split('.').pop())} صورة.`
+    match = value.match(/^The ([\w.]+) field must be a file of type: (.+)\.$/)
+    if (match) return `يجب أن يكون حقل ${fieldLabel(match[1].split('.').pop())} ملفًا من نوع: ${match[2]}.`
+    match = value.match(/^The ([\w.]+) may not be greater than (\d+) kilobytes\.$/)
+    if (match) return `يجب ألا يزيد حجم حقل ${fieldLabel(match[1].split('.').pop())} على ${match[2]} كيلوبايت.`
+    match = value.match(/^The ([\w.]+) field must be a string\.$/)
+    if (match) return `يجب أن تكون قيمة حقل ${fieldLabel(match[1].split('.').pop())} نصًا.`
+    match = value.match(/^The ([\w.]+) field must be an array\.$/)
+    if (match) return `يجب أن تكون قيمة حقل ${fieldLabel(match[1].split('.').pop())} قائمة.`
+    match = value.match(/^The ([\w.]+) field must have at least (\d+) items\.$/)
+    if (match) return `يجب أن يحتوي حقل ${fieldLabel(match[1].split('.').pop())} على ${match[2]} عنصرًا على الأقل.`
+    match = value.match(/^The ([\w.]+) field must not have more than (\d+) items\.$/)
+    if (match) return `يجب ألا يحتوي حقل ${fieldLabel(match[1].split('.').pop())} على أكثر من ${match[2]} عنصرًا.`
+    match = value.match(/^The ([\w.]+) field must be between (\d+(?:\.\d+)?) and (\d+(?:\.\d+)?)\.$/)
+    if (match) return `يجب أن تكون قيمة حقل ${fieldLabel(match[1].split('.').pop())} بين ${match[2]} و${match[3]}.`
   } else {
     let match = value.match(/^حقل (.+) مطلوب\.$/)
     if (match) return `The ${englishValidationFieldLabels[match[1]] || match[1]} field is required.`
@@ -1141,6 +1623,14 @@ function translateValidationMessage(value, language) {
     if (match) return `The ${englishValidationFieldLabels[match[1]] || match[1]} field must be at least ${match[2]} characters.`
     match = value.match(/^يجب ألا يزيد حقل (.+) على (\d+) حرفًا\.$/)
     if (match) return `The ${englishValidationFieldLabels[match[1]] || match[1]} field must not be greater than ${match[2]} characters.`
+    match = value.match(/^يجب ألا تقل قيمة حقل (.+) عن (\d+(?:\.\d+)?)\.$/)
+    if (match) return `The ${englishValidationFieldLabels[match[1]] || match[1]} field must be at least ${match[2]}.`
+    match = value.match(/^يجب ألا تزيد قيمة حقل (.+) على (\d+(?:\.\d+)?)\.$/)
+    if (match) return `The ${englishValidationFieldLabels[match[1]] || match[1]} field must not be greater than ${match[2]}.`
+    match = value.match(/^يجب أن تكون قيمة حقل (.+) صحيحة أو خاطئة\.$/)
+    if (match) return `The ${englishValidationFieldLabels[match[1]] || match[1]} field must be true or false.`
+    match = value.match(/^قيمة حقل (.+) مستخدمة بالفعل\.$/)
+    if (match) return `The ${englishValidationFieldLabels[match[1]] || match[1]} has already been taken.`
     match = value.match(/^يجب إدخال بريد إلكتروني صالح في حقل (.+)\.$/)
     if (match) return `The ${englishValidationFieldLabels[match[1]] || match[1]} field must be a valid email address.`
     match = value.match(/^يجب إدخال رابط صالح في حقل (.+)\.$/)
@@ -1149,36 +1639,53 @@ function translateValidationMessage(value, language) {
     if (match) return `The ${englishValidationFieldLabels[match[1]] || match[1]} field must be an integer.`
     match = value.match(/^يجب إدخال قيمة رقمية في حقل (.+)\.$/)
     if (match) return `The ${englishValidationFieldLabels[match[1]] || match[1]} field must be numeric.`
+    match = value.match(/^يجب أن تكون قيمة حقل (.+) بين (\d+(?:\.\d+)?) و(\d+(?:\.\d+)?)\.$/)
+    if (match) return `The ${englishValidationFieldLabels[match[1]] || match[1]} field must be between ${match[2]} and ${match[3]}.`
     match = value.match(/^القيمة المحددة في حقل (.+) غير صالحة\.$/)
     if (match) return `The selected ${englishValidationFieldLabels[match[1]] || match[1]} is invalid.`
     match = value.match(/^تأكيد حقل (.+) غير متطابق\.$/)
     if (match) return `The ${englishValidationFieldLabels[match[1]] || match[1]} field confirmation does not match.`
+    match = value.match(/^يجب أن يكون حقل (.+) صورة\.$/)
+    if (match) return `The ${englishValidationFieldLabels[match[1]] || match[1]} must be an image.`
   }
 
   return value
 }
 
+function translateMessage(value, language) {
+  const dictionary = language === 'ar' ? translations : reverseTranslations
+  const exact = dictionary[value]
+  if (exact) return exact
+  const templated = translateTemplate(value, dictionary)
+  return templated !== value ? templated : translateValidationMessage(value, language)
+}
+
 function localizeDocument(language) {
-  const reverse = Object.fromEntries(Object.entries(translations).map(([english, translated]) => [translated, english]))
-  const convert = (value) => {
-    const dictionary = language === 'ar' ? translations : reverse
-    const exact = dictionary[value]
-    if (exact) return exact
-    const templated = translateTemplate(value, dictionary)
-    return templated !== value ? templated : translateValidationMessage(value, language)
-  }
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
   const nodes = []
   while (walker.nextNode()) nodes.push(walker.currentNode)
   nodes.forEach((node) => {
-    const localized = convert(node.nodeValue)
+    const current = node.nodeValue
+    const previous = localizedTextSources.get(node)
+    const source = previous && current === previous.localized ? previous.source : current
+    const localized = translateMessage(source, language)
     if (localized !== node.nodeValue) node.nodeValue = localized
+    localizedTextSources.set(node, { source, localized })
   })
   document.querySelectorAll(attributeNames.map((name) => `[${name}]`).join(',')).forEach((element) => {
+    let sources = localizedAttributeSources.get(element)
+    if (!sources) {
+      sources = new Map()
+      localizedAttributeSources.set(element, sources)
+    }
     attributeNames.forEach((name) => {
       if (element.hasAttribute(name)) {
-        const localized = convert(element.getAttribute(name))
-        if (localized !== element.getAttribute(name)) element.setAttribute(name, localized)
+        const current = element.getAttribute(name)
+        const previous = sources.get(name)
+        const source = previous && current === previous.localized ? previous.source : current
+        const localized = translateMessage(source, language)
+        if (localized !== current) element.setAttribute(name, localized)
+        sources.set(name, { source, localized })
       }
     })
   })
@@ -1194,7 +1701,7 @@ function initialLanguage() {
 export function LocaleProvider({ children }) {
   const [language, setLanguage] = useState(initialLanguage)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = language
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
     document.title = language === 'ar'
@@ -1220,17 +1727,12 @@ export function LocaleProvider({ children }) {
     },
     t(text, variables) {
       if (typeof text !== 'string') return text
-      let template = text
-      if (language === 'ar') {
-        const translation = translations[text] || translateTemplate(text, translations)
-        if (translation !== text) {
-          template = translation
-        } else {
-          template = translateValidationMessage(text, language)
-          if (template === text && import.meta.env.DEV && text.trim()) {
-            console.warn(`[i18n] Missing Arabic translation: "${text}"`)
-          }
-        }
+      const template = translateMessage(text, language)
+      if (language === 'ar' && template === text
+        && !Object.prototype.hasOwnProperty.call(translations, text)
+        && !/[\u0600-\u06FF]/.test(text)
+        && import.meta.env.DEV && text.trim()) {
+        console.warn(`[i18n] Missing Arabic translation: "${text}"`)
       }
       if (!variables) return template
       return template.replace(/\{(\w+)\}/g, (match, name) => (

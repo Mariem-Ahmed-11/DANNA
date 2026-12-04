@@ -2,16 +2,21 @@
 
 use App\Http\Controllers\Api\AdminAnalyticsController;
 use App\Http\Controllers\Api\AdminAuditLogController;
+use App\Http\Controllers\Api\AdminDoctorController;
+use App\Http\Controllers\Api\AdminProductCategoryController;
+use App\Http\Controllers\Api\AdminProductController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DataReviewController;
 use App\Http\Controllers\Api\HospitalController;
 use App\Http\Controllers\Api\HospitalEquipmentController;
+use App\Http\Controllers\Api\HospitalIncubatorBookingController;
 use App\Http\Controllers\Api\HospitalLifecycleController;
 use App\Http\Controllers\Api\HospitalStaffController;
 use App\Http\Controllers\Api\HospitalWorkspaceController;
 use App\Http\Controllers\Api\IncubatorUnitController;
 use App\Http\Controllers\Api\MedicalServiceController;
 use App\Http\Controllers\Api\PasswordController;
+use App\Http\Controllers\Api\PublicIncubatorBookingController;
 use App\Http\Controllers\Api\PublicHospitalController;
 use App\Http\Controllers\Api\UserAccountStatusController;
 use Illuminate\Support\Facades\Route;
@@ -26,6 +31,8 @@ Route::post('/staff-invitations/accept', [HospitalStaffController::class, 'accep
 // Public, read-only data for the mobile app (approved hospitals only).
 Route::get('/public/hospitals', [PublicHospitalController::class, 'index'])
     ->middleware('throttle:60,1');
+Route::post('/public/incubator-bookings', [PublicIncubatorBookingController::class, 'store'])
+    ->middleware('throttle:10,1');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [AuthController::class, 'user']);
@@ -59,10 +66,28 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get('/data-reviews/{submission}', [DataReviewController::class, 'adminShow']);
             Route::post('/data-reviews/{submission}/approve', [DataReviewController::class, 'approve']);
             Route::post('/data-reviews/{submission}/request-changes', [DataReviewController::class, 'requestChanges']);
+
+            Route::get('/doctors', [AdminDoctorController::class, 'index']);
+            Route::post('/doctors', [AdminDoctorController::class, 'store']);
+            Route::patch('/doctors/{doctor}', [AdminDoctorController::class, 'update']);
+            Route::patch('/doctors/{doctor}/status', [AdminDoctorController::class, 'updateStatus']);
+            Route::delete('/doctors/{doctor}', [AdminDoctorController::class, 'destroy']);
+
+            Route::get('/products', [AdminProductController::class, 'index']);
+            Route::post('/products', [AdminProductController::class, 'store']);
+            Route::patch('/products/{product}', [AdminProductController::class, 'update']);
+            Route::patch('/products/{product}/status', [AdminProductController::class, 'updateStatus']);
+            Route::delete('/products/{product}', [AdminProductController::class, 'destroy']);
+
+            Route::get('/product-categories', [AdminProductCategoryController::class, 'index']);
+            Route::post('/product-categories', [AdminProductCategoryController::class, 'store']);
+            Route::patch('/product-categories/{productCategory}', [AdminProductCategoryController::class, 'update']);
+            Route::delete('/product-categories/{productCategory}', [AdminProductCategoryController::class, 'destroy']);
         });
 
         Route::middleware('role.hospital')->prefix('hospital')->group(function () {
             Route::get('/workspace', HospitalWorkspaceController::class);
+            Route::get('/incubator-bookings', [HospitalIncubatorBookingController::class, 'index']);
             Route::get('/data-reviews', [DataReviewController::class, 'hospitalIndex']);
             Route::post('/data-reviews/{type}/{recordId}', [DataReviewController::class, 'submit']);
 

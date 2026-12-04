@@ -1,0 +1,8 @@
+﻿dictionary entries: 1480
+with Arabic: 1477
+without Arabic (brand/technical): 3
+  no-arabic arabic:53 "you@organization.org" -> "you@organization.org"
+  no-arabic arabic:142 "English" -> "English"
+  no-arabic arabic:144 "DANNA" -> "DANNA"
+
+placeholder mismatches: 0

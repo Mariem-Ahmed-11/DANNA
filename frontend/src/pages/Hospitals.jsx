@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { apiRequest } from '../api'
 import { useAuth } from '../auth'
+import { useLocale } from '../i18n'
 import { useDialogA11y } from '../useDialogA11y'
 import '../App.css'
 
@@ -30,6 +31,7 @@ function formatStatus(status) {
 
 function Hospitals() {
   const { user } = useAuth()
+  const { t } = useLocale()
   const isSuperAdmin = user?.role === 'super_admin'
   const canUpdateHospital = user?.role === 'hospital_admin'
   const [hospitals, setHospitals] = useState([])
@@ -152,7 +154,7 @@ function Hospitals() {
         payload.data,
         ...current.filter((hospital) => hospital.id !== payload.data.id),
       ])
-      setSuccessMessage('Hospital information updated.')
+      setSuccessMessage(t('Hospital information updated.'))
       setIsLoading(true)
       setLoadError('')
       setReloadKey((current) => current + 1)
@@ -168,7 +170,7 @@ function Hospitals() {
         )
         setFormError('Please correct the highlighted fields.')
       } else {
-        setFormError(getApiErrorMessage(error))
+        setFormError(getApiErrorMessage(error, t))
       }
     } finally {
       setIsSaving(false)
@@ -195,13 +197,13 @@ function Hospitals() {
       setHospitals((current) =>
         current.map((hospital) => hospital.id === lifecycleDialog.hospital.id ? payload.data : hospital)
       )
-      setSuccessMessage('Hospital account suspended.')
+      setSuccessMessage(t('Hospital account suspended.'))
       setLifecycleDialog(null)
     } catch (error) {
       setLifecycleError(
         error.status === 422 && error.errors?.reason?.[0]
           ? error.errors.reason[0]
-          : getApiErrorMessage(error)
+          : getApiErrorMessage(error, t)
       )
     } finally {
       setLifecycleBusy(false)
@@ -209,7 +211,9 @@ function Hospitals() {
   }
 
   async function reactivateHospital(hospital) {
-    if (!window.confirm(`Reactivate ${hospital.name}? Only accounts active before suspension will be restored.`)) {
+    if (!window.confirm(t('Reactivate {name}? Only accounts active before suspension will be restored.', {
+      name: hospital.name,
+    }))) {
       return
     }
     setFormError('')
@@ -221,9 +225,9 @@ function Hospitals() {
       setHospitals((current) =>
         current.map((item) => item.id === hospital.id ? payload.data : item)
       )
-      setSuccessMessage('Hospital account reactivated. Previously active accounts were restored.')
+      setSuccessMessage(t('Hospital account reactivated. Previously active accounts were restored.'))
     } catch (error) {
-      setFormError(getApiErrorMessage(error))
+      setFormError(getApiErrorMessage(error, t))
     }
   }
 
@@ -250,7 +254,7 @@ function Hospitals() {
       ))
     } catch (error) {
       if (historyRequestRef.current !== requestId) return
-      setLifecycleError(getApiErrorMessage(error))
+      setLifecycleError(getApiErrorMessage(error, t))
       setLifecycleDialog((current) => (
         isCurrentRequest(current)
           ? { type: 'history', hospital, events: [], loading: false }
@@ -282,7 +286,7 @@ function Hospitals() {
       )
     } catch (error) {
       setAccountDialog((current) =>
-        current ? { ...current, loading: false, error: getApiErrorMessage(error) } : current
+        current ? { ...current, loading: false, error: getApiErrorMessage(error, t) } : current
       )
     }
   }
@@ -312,9 +316,10 @@ function Hospitals() {
       return
     }
 
-    if (!window.confirm(
-      `Activate ${accountDialog.selectedUser.name}'s account for ${accountDialog.hospital.name}?`
-    )) {
+    if (!window.confirm(t("Activate {name}'s account for {hospital}?", {
+      name: accountDialog.selectedUser.name,
+      hospital: accountDialog.hospital.name,
+    }))) {
       return
     }
 
@@ -340,7 +345,9 @@ function Hospitals() {
             }
           : current
       )
-      setSuccessMessage(`${payload.data.name}'s account was activated and the event was recorded.`)
+      setSuccessMessage(t("{name}'s account was activated and the event was recorded.", {
+        name: payload.data.name,
+      }))
     } catch (error) {
       const validationMessage = error.status === 422
         ? Object.values(error.errors || {}).flat()[0]
@@ -350,7 +357,7 @@ function Hospitals() {
           ? {
               ...current,
               busy: false,
-              error: validationMessage || getApiErrorMessage(error),
+              error: validationMessage || getApiErrorMessage(error, t),
             }
           : current
       )
@@ -510,14 +517,16 @@ function Hospitals() {
                 ? 'Loading hospital records…'
                 : loadError && hospitals.length === 0
                 ? 'Hospital records are unavailable'
-                : `${filteredHospitals.length} ${filteredHospitals.length === 1 ? 'hospital' : 'hospitals'} displayed`}
+                : filteredHospitals.length === 1
+                  ? t('{count} hospital displayed', { count: filteredHospitals.length })
+                  : t('{count} hospitals displayed', { count: filteredHospitals.length })}
             </p>
           </div>
 
           <input
             className="hospital-search"
             type="search"
-            placeholder="Search by name or city..."
+            placeholder={t('Search by name or city...')}
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             aria-label="Search hospitals"
@@ -573,7 +582,7 @@ function Hospitals() {
 
                       <td>
                         <span className={`hospital-status ${hospital.status}`}>
-                          {formatStatus(hospital.status)}
+                          {t(formatStatus(hospital.status))}
                         </span>
                       </td>
                       {isSuperAdmin && (
@@ -649,7 +658,7 @@ function Hospitals() {
       {lifecycleDialog?.type === 'suspend' && (
         <div className="lifecycle-dialog-backdrop">
           <section ref={suspensionDialogRef} tabIndex={-1} className="lifecycle-dialog" role="dialog" aria-modal="true" aria-labelledby="suspend-hospital-title">
-            <h2 id="suspend-hospital-title">Suspend {lifecycleDialog.hospital.name}</h2>
+            <h2 id="suspend-hospital-title">{t('Suspend {name}', { name: lifecycleDialog.hospital.name })}</h2>
             <p>Suspension blocks hospital access but preserves its records. Previously active accounts can be restored on reactivation.</p>
             <form onSubmit={submitLifecycleDecision}>
               <label htmlFor="hospital-suspension-reason">Reason for suspension</label>
@@ -682,7 +691,7 @@ function Hospitals() {
       {accountDialog && (
         <div className="lifecycle-dialog-backdrop">
           <section ref={accountDialogRef} tabIndex={-1} className="lifecycle-dialog" role="dialog" aria-modal="true" aria-labelledby="user-activation-title">
-            <h2 id="user-activation-title">{accountDialog.hospital.name} user accounts</h2>
+            <h2 id="user-activation-title">{t('{name} user accounts', { name: accountDialog.hospital.name })}</h2>
             <p>
               Only suspended Hospital Admin and Hospital Staff accounts at an approved
               hospital can be manually activated. Every activation requires a reason and
@@ -696,7 +705,7 @@ function Hospitals() {
             ) : accountDialog.selectedUser ? (
               <form onSubmit={activateSuspendedUser}>
                 <p>
-                  Activating <strong>{accountDialog.selectedUser.name}</strong>
+                  {t('Activating')} <strong>{accountDialog.selectedUser.name}</strong>
                   {' '}({accountDialog.selectedUser.email}).
                 </p>
                 <label htmlFor="user-activation-reason">Reason for manual activation</label>
@@ -757,13 +766,13 @@ function Hospitals() {
                     <div className="lifecycle-history-heading">
                       <strong>{account.name}</strong>
                       <span className={`hospital-status ${account.status}`}>
-                        {formatStatus(account.status)}
+                        {t(formatStatus(account.status))}
                       </span>
                     </div>
                     <p>
                       {account.email}
                       {' · '}
-                      {formatStatus(account.role)}
+                      {t(formatStatus(account.role))}
                     </p>
                     <div className="profile-form-actions">
                       <button
@@ -795,7 +804,7 @@ function Hospitals() {
       {lifecycleDialog?.type === 'history' && (
         <div className="lifecycle-dialog-backdrop">
           <section ref={historyDialogRef} tabIndex={-1} className="lifecycle-dialog lifecycle-history-dialog" role="dialog" aria-modal="true" aria-labelledby="hospital-history-title">
-            <h2 id="hospital-history-title">{lifecycleDialog.hospital.name} decision history</h2>
+            <h2 id="hospital-history-title">{t('{name} decision history', { name: lifecycleDialog.hospital.name })}</h2>
             {lifecycleDialog.loading ? (
               <p role="status">Loading decision history…</p>
             ) : lifecycleError ? (
@@ -807,14 +816,14 @@ function Hospitals() {
                 {lifecycleDialog.events.map((event) => (
                   <li key={event.id}>
                     <div className="lifecycle-history-heading">
-                      <strong>{formatStatus(event.action)}</strong>
+                      <strong>{t(formatStatus(event.action))}</strong>
                       <time dateTime={event.created_at}>{new Date(event.created_at).toLocaleString()}</time>
                     </div>
                     <p>
-                      {event.previous_status ? `${formatStatus(event.previous_status)} → ` : ''}
-                      {formatStatus(event.new_status)}
+                      {event.previous_status ? `${t(formatStatus(event.previous_status))} → ` : ''}
+                      {t(formatStatus(event.new_status))}
                       {' · '}
-                      {event.actor?.name || (event.actor_id ? 'Former administrator' : 'System')}
+                      {event.actor?.name || t(event.actor_id ? 'Former administrator' : 'System')}
                     </p>
                     {event.reason && <blockquote>{event.reason}</blockquote>}
                   </li>
