@@ -10,4 +10,3 @@ storage/framework/views/*
 bootstrap/cache/*
 .git
 .gitignore
-Dockerfile
